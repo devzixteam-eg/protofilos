@@ -1,0 +1,249 @@
+/* #HERO-TYPED-STABLE / Full-column fixed footprint with off-flow measurement. */
+/* #HERO-TYPED-FIX / solid word colors, visible fallback, and inline caret; box border remains unchanged. */
+/* #HERO-TYPED — Translucent blue command chip; scoped to the single existing hero line. */
+.terminal-command-bar {
+  --accent: #19E6C1;
+  --violet: #7C6CFF;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 12px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding-block: 14px;
+  padding-inline: 14px 20px;
+  margin: 0;
+  contain: layout paint;
+  overflow: clip;
+  overflow-clip-margin: 6px;
+  border: 1.5px solid rgba(62,150,255,.44);
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--surface-card) 42%, transparent);
+  box-shadow: 0 12px 32px rgba(0,0,0,.12), inset 0 1px rgba(255,255,255,.045);
+  color: var(--cyan);
+  line-height: 1.7;
+  direction: inherit;
+  transition: transform .22s ease;
+}
+.terminal-command-bar::selection, .terminal-command-bar *::selection { background: transparent; color: inherit; }
+.terminal-command-bar::before,
+.terminal-command-bar::after { content: ""; position: absolute; pointer-events: none; }
+.terminal-command-bar::before {
+  z-index: 1;
+  inset: -1.5px;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--angle), #3486ff, #23d6fa, #527dff, #a16cff, #3486ff);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: hero-typed-border 7s linear infinite;
+}
+.terminal-command-bar::after {
+  z-index: 0;
+  inset: -8px;
+  border-radius: 25px;
+  background: radial-gradient(ellipse at 50% 50%, rgba(50,137,255,.22), transparent 72%);
+  opacity: .18;
+  animation: hero-typed-glow 5s ease-in-out infinite alternate;
+}
+@keyframes hero-typed-border { to { --angle: 360deg; } }
+@keyframes hero-typed-glow { from { opacity: .10; } to { opacity: .25; } }
+.terminal-command-bar:hover { transform: translateY(-2px); }
+.terminal-command-bar:hover::before { animation-duration: 3s; }
+
+.terminal-avatar {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  align-self: flex-start;
+  margin-block-start: 0;
+  border: 1px solid rgba(89,190,255,.78);
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
+  box-shadow: 0 0 9px rgba(45,143,255,.25);
+}
+.typing-text {
+  position: relative;
+  z-index: 2;
+  display: block;
+  flex: 1;
+  min-width: 0;
+  max-width: 100%;
+  color: var(--accent);
+  font-size: clamp(17px, 1.9vw, 26px);
+  line-height: 1.7;
+  direction: inherit;
+  unicode-bidi: plaintext;
+  white-space: normal;
+  word-spacing: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+.typed-word, .typing-text .w {
+  display: inline-block;
+  margin-inline-end: 0;
+  word-spacing: normal;
+  white-space: normal;
+  opacity: 1;
+  transform: none;
+  color: var(--accent);
+  color: color-mix(in srgb, var(--accent) calc(100% - var(--p, 0%)), var(--violet, #7C6CFF) var(--p, 0%));
+}
+.terminal-command-bar.tb-typing .typing-text .w:not(.on) { opacity: 0; transform: translateY(4px); }
+.terminal-command-bar.tb-typing .typing-text .w.on {
+  opacity: 1;
+  transform: none;
+  transition: opacity .22s ease, transform .22s cubic-bezier(.22,1,.36,1);
+}
+.terminal-caret {
+  display: inline-block;
+  width: 3px;
+  height: 1.1em;
+  vertical-align: -.15em;
+  margin-inline-start: 4px;
+  border-radius: 2px;
+  background: var(--accent);
+  animation: caret-blink 1s steps(1) infinite;
+}
+.terminal-caret.is-word-paused { animation-play-state: paused !important; }
+@keyframes caret-blink { 50% { opacity: 0; } }
+/* #HERO-TYPED-LOOP / off-flow hidden measurer and one screen-reader phrase. */
+.typed-measurer {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  z-index: -1;
+  font: inherit;
+  line-height: inherit;
+  direction: inherit;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  white-space: normal;
+  visibility: hidden;
+  pointer-events: none;
+}
+.terminal-command-bar .sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+.terminal-shine {
+  position: absolute;
+  z-index: 3;
+  inset-block: 0;
+  inset-inline-start: -30%;
+  width: 24%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.17), transparent);
+  opacity: .75;
+  pointer-events: none;
+  transform: translateX(-160%) skewX(-20deg);
+}
+.terminal-command-bar.is-complete .terminal-shine { animation: hero-typed-sweep 900ms ease-out both; }
+@keyframes hero-typed-sweep { to { transform: translateX(720%) skewX(-20deg); } }
+.terminal-command-bar.hero-typed-paused::before,
+.terminal-command-bar.hero-typed-paused::after,
+.terminal-command-bar.hero-typed-paused .terminal-caret { animation-play-state: paused !important; }
+
+html[dir="rtl"] .terminal-command-bar .typing-text {
+  font-family: "Readex Pro", "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  font-weight: 600;
+  direction: rtl;
+}
+html[dir="ltr"] .terminal-command-bar .typing-text {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-weight: 600;
+  letter-spacing: 0;
+  direction: ltr;
+}
+:root[data-theme="light"] .terminal-command-bar {
+  --accent: #087F76;
+  --violet: #5B47E6;
+  border-color: rgba(39,112,207,.32);
+  background: rgba(255,255,255,.34);
+  box-shadow: 0 12px 28px rgba(31,55,95,.09), inset 0 1px rgba(255,255,255,.76);
+}
+:root[data-theme="light"] .terminal-command-bar::after { background: radial-gradient(ellipse at center, rgba(45,123,235,.15), transparent 72%); }
+:root[data-theme="light"] .terminal-avatar { border-color: rgba(32,108,206,.68); }
+@media (max-width: 768px) {
+  .hero-text-col > .terminal-command-bar {
+    align-self: stretch;
+    width: 100%;
+    max-width: 100%;
+    gap: 12px;
+    padding-inline: 14px 20px;
+    padding-block: 14px;
+    margin: 0;
+    text-align: start;
+  }
+  .terminal-command-bar .typing-text { font-size: clamp(17px, 4.8vw, 22px); }
+  .terminal-avatar { flex: none; width: 36px; height: 36px; }
+}
+@media (max-width: 360px) {
+  .terminal-command-bar { gap: 12px; padding-inline: 14px 20px; padding-block: 14px; }
+  .terminal-avatar { flex: none; width: 36px; height: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .terminal-command-bar, .terminal-command-bar:hover { transition: none !important; transform: none !important; }
+  .terminal-command-bar::before, .terminal-command-bar::after, .terminal-caret, .terminal-shine { animation: none !important; }
+  .terminal-command-bar::before { --angle: 0deg; }
+  .terminal-caret { display: none; }
+  .typed-word, .typing-text .w { opacity: 1; transform: none; transition: none; }
+}
+
+
+/* #HERO-TYPED-STABLE / Word erasing changes opacity and transform only. */
+.terminal-command-bar.tb-typing .typing-text .w.is-erasing {
+  opacity: 0 !important;
+  transform: translateY(4px) !important;
+  transition: opacity 90ms ease, transform 90ms ease !important;
+}
+.terminal-command-bar .terminal-caret { animation: caret-blink 1s steps(1) infinite; }
+
+/* #HERO-TYPED-STABLE / The photo composition has a stable grid footprint. */
+.hero-text-col { align-self: start; }
+.hero-visual-col { min-height: clamp(280px, 31vw, 480px); }
+@media (max-width: 900px) {
+  .hero-visual-col { min-height: min(420px, calc(100vw - clamp(28px, 8vw, 40px) - 24px)); }
+}
+
+
+/* #HERO-TYPED-RTL-FIX / inline-block words are bidi-neutral, so plaintext resolved the line as LTR */
+html[dir="rtl"] .terminal-command-bar .typing-text,
+html[dir="rtl"] .terminal-command-bar .typed-measurer {
+  direction: rtl;
+  unicode-bidi: isolate;
+  text-align: start;
+}
+html[dir="rtl"] .terminal-command-bar .typing-text .w,
+html[dir="rtl"] .terminal-command-bar .typed-measurer .w {
+  direction: rtl;
+}
+html[dir="rtl"] .terminal-command-bar .typing-text {
+  line-height: 1.9;
+  letter-spacing: 0;
+  word-spacing: 0;
+}

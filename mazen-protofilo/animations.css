@@ -1,0 +1,147 @@
+/* ============ TABLE OF CONTENTS | فهرس الملف ============
+   #ANIMATION                          › طبقة الحركة | Motion-only layer.  Existing site styles remain the source of all colors and type.
+   #MOTION-ANIMATION-MOTIONSUBMIT      › إطار الحركة motionSubmit | motionSubmit keyframes
+   #MOTION-ANIMATION-MOTIONCARET       › إطار الحركة motionCaret | motionCaret keyframes
+   #RESPONSIVE-ANIMATIONS-CSS-01       › قواعد استجابة الشاشة 1 | Responsive media query 1
+   #RESPONSIVE                         › قواعد حركة الشاشات الصغيرة | Responsive motion rules.
+   #RESPONSIVE-ANIMATIONS-CSS-02       › قواعد استجابة الشاشة 2 | Responsive media query 2
+   #ACCESSIBILITY                      › احترام إعداد تقليل الحركة | Respect reduced-motion preferences.
+   #BACKTOTOP                          › حركة زر الرجوع للأعلى | Premium circular back-to-top control
+   #MOTION-ANIMATION-TOPIDLEPULSE      › إطار الحركة topIdlePulse | topIdlePulse keyframes
+   #RESPONSIVE-ANIMATIONS-CSS-03       › قواعد استجابة الشاشة 3 | Responsive media query 3
+   #PERFORMANCE                        › إيقاف الحركات خارج مجال العرض | Pause decorative motion outside view.
+   #RESPONSIVE-ANIMATIONS-CSS-04       › قواعد استجابة الشاشة 4 | Responsive media query 4
+   #RESPONSIVE-ANIMATIONS-CSS-05       › قواعد استجابة الشاشة 5 | Responsive media query 5
+   ======================================================== */
+
+html,body{cursor:auto}a,button,[role="button"]{cursor:pointer}
+/* #ANIMATION › طبقة الحركة | Motion-only layer.  Existing site styles remain the source of all colors and type. */
+.motion-orbit-stamp{position:absolute;z-index:3;width:clamp(82px,10vw,126px);inset-inline-end:-5%;inset-block-start:1%;overflow:visible;color:var(--cyan);fill:currentColor;font:8px var(--font-mono);letter-spacing:1px;pointer-events:none}
+.motion-orbit-stamp circle{fill:var(--cyan)}
+.motion-word-mask{display:inline-block;overflow:hidden;vertical-align:bottom;padding-block:.08em;margin-block:-.08em}
+.motion-word{display:inline-block}
+.motion-section-line{transform-origin:left center}
+html[dir="rtl"] .motion-section-line{transform-origin:right center}
+.motion-top-ring{position:absolute;inset:-4px;width:calc(100% + 8px);height:calc(100% + 8px);transform:rotate(-90deg);overflow:visible;pointer-events:none;z-index:0}
+.motion-project-card img{transition:transform .8s cubic-bezier(.76,0,.24,1),clip-path .8s cubic-bezier(.76,0,.24,1)}
+.motion-project-card:hover img{transform:scale(1.035)}
+.motion-link-roll{transition:transform .35s cubic-bezier(.76,0,.24,1)}
+.motion-link-roll:hover{transform:translateY(-2px)}
+.motion-submit-active{animation:motionSubmit .65s cubic-bezier(.76,0,.24,1)}
+/* #MOTION-ANIMATION-MOTIONSUBMIT › إطار الحركة motionSubmit | motionSubmit keyframes */
+@keyframes motionSubmit{0%{transform:scale(1)}45%{transform:scale(.97)}100%{transform:scale(1)}}
+.motion-code-caret{display:inline-block;width:.58em;height:1em;vertical-align:-.16em;background:var(--cyan);animation:motionCaret 1s steps(2,end) infinite}
+/* #MOTION-ANIMATION-MOTIONCARET › إطار الحركة motionCaret | motionCaret keyframes */
+@keyframes motionCaret{50%{opacity:0}}
+/* #RESPONSIVE-ANIMATIONS-CSS-01 › قواعد استجابة الشاشة 1 | Responsive media query 1 */
+/* #RESPONSIVE › قواعد حركة الشاشات الصغيرة | Responsive motion rules. */
+@media(max-width:767px),(pointer:coarse){.motion-orbit-stamp{width:78px;inset-inline-end:-8%}}
+/* #RESPONSIVE-ANIMATIONS-CSS-02 › قواعد استجابة الشاشة 2 | Responsive media query 2 */
+/* #ACCESSIBILITY › احترام إعداد تقليل الحركة | Respect reduced-motion preferences. */
+@media(prefers-reduced-motion:reduce){.motion-project-card{transform:none!important;will-change:auto!important}.motion-word-mask{overflow:visible}.motion-section-line{transform:none!important}[data-reveal]{opacity:1!important;transform:none!important;transition:none!important}}
+
+.back-to-top .motion-top-ring{position:absolute;inset:-4px;width:calc(100% + 8px);height:calc(100% + 8px)}
+
+/* #BACKTOTOP › حركة زر الرجوع للأعلى | Premium circular back-to-top control */
+.back-to-top{width:56px;height:56px;border-radius:50%;isolation:isolate;overflow:visible;transition:opacity .32s cubic-bezier(.76,0,.24,1),transform .4s cubic-bezier(.76,0,.24,1);outline:none}
+.back-to-top::after{content:"";position:absolute;inset:-7px;border:1px solid var(--cyan-border);border-radius:50%;opacity:.5;pointer-events:none;z-index:0;animation:topIdlePulse 2.6s cubic-bezier(.76,0,.24,1) infinite}
+/* #MOTION-ANIMATION-TOPIDLEPULSE › إطار الحركة topIdlePulse | topIdlePulse keyframes */
+@keyframes topIdlePulse{0%,100%{transform:scale(.96);opacity:.3}50%{transform:scale(1.06);opacity:.72}}
+.back-to-top:hover{background:var(--surface-card);color:var(--cyan);border-color:var(--cyan);box-shadow:var(--shadow-glow)}
+.back-to-top:focus-visible{outline:2px solid var(--cyan);outline-offset:5px}
+.motion-top-arrow-roll{position:relative;z-index:1;display:block;width:20px;height:20px;overflow:hidden}
+.back-to-top .motion-top-arrow{position:absolute;inset:1px;width:18px;height:18px;transition:transform .48s cubic-bezier(.76,0,.24,1)}
+.back-to-top .motion-top-arrow:nth-child(1){transform:translateY(0)}
+.back-to-top .motion-top-arrow:nth-child(2){transform:translateY(125%)}
+.back-to-top:hover .motion-top-arrow:nth-child(1),.back-to-top:focus-visible .motion-top-arrow:nth-child(1){transform:translateY(-125%)}
+.back-to-top:hover .motion-top-arrow:nth-child(2),.back-to-top:focus-visible .motion-top-arrow:nth-child(2){transform:translateY(0)}
+.motion-top-percent{position:absolute;inset-block-end:calc(100% + 8px);inset-inline-start:50%;transform:translate(-50%,4px);opacity:0;pointer-events:none;padding:2px 5px;border:1px solid var(--border-subtle);border-radius:3px;background:var(--surface-card);color:var(--text-mid);font:9px var(--font-mono);transition:opacity .25s cubic-bezier(.76,0,.24,1),transform .25s cubic-bezier(.76,0,.24,1)}
+.back-to-top:hover .motion-top-percent,.back-to-top:focus-visible .motion-top-percent{opacity:1;transform:translate(-50%,0)}
+.motion-top-ripple{position:absolute;z-index:1;width:12px;height:12px;border-radius:50%;border:1px solid var(--cyan);background:transparent;pointer-events:none;transform:translate(-50%,-50%)}
+/* #RESPONSIVE-ANIMATIONS-CSS-03 › قواعد استجابة الشاشة 3 | Responsive media query 3 */
+@media(prefers-reduced-motion:reduce){.back-to-top{transition:none!important}.back-to-top::after{animation:none}.back-to-top .motion-top-arrow,.motion-top-percent{transition:none}}
+
+
+/* #PERFORMANCE › إيقاف الحركات خارج مجال العرض | Pause decorative motion outside view. */
+.hero-section:not(.is-in-view) .radar-dot,
+.hero-section:not(.is-in-view) .scroll-pip,
+.section:not(.is-in-view) .status-dot-green.pulse,
+.section:not(.is-in-view) .motion-code-caret { animation-play-state: paused; }
+.back-to-top:not(.visible)::after { animation-play-state: paused; }
+/* #RESPONSIVE-ANIMATIONS-CSS-04 › قواعد استجابة الشاشة 4 | Responsive media query 4 */
+@media (max-width: 768px), (pointer: coarse) {
+    .radar-dot, .status-dot-green.pulse, .scroll-pip { animation: none; }
+}
+/* #RESPONSIVE-ANIMATIONS-CSS-05 › قواعد استجابة الشاشة 5 | Responsive media query 5 */
+/* #NAVBAR-FIXED — No reduced-motion hide/translate override remains. */
+@media (prefers-reduced-motion: reduce) {
+    .radar-dot, .status-dot-green.pulse, .scroll-pip, .motion-code-caret,
+    .back-to-top::after { animation: none !important; }
+}
+
+
+/* #ANIMATION-TOKENS — Motion colors alias the site's active light/dark palette. */
+:root {
+  --anim-primary: var(--cyan);
+  --anim-secondary: var(--purple);
+  --anim-bg: var(--bg-base);
+  --anim-text: var(--text-high);
+  --anim-ease: cubic-bezier(.22, 1, .36, 1);
+  --anim-nav-duration: 320ms;
+  --anim-tab-duration: 360ms;
+  --anim-ripple-duration: 620ms;
+  --anim-tilt-max: 1.15deg;
+  --anim-ripple-opacity: .22;
+}
+
+/* #ANIMATION-NAVBAR — Direction-aware hide/show; existing scrolled glass styling remains untouched. */
+.navbar.motion-nav-ready {
+  transition: transform var(--anim-nav-duration) var(--anim-ease),
+    padding .24s ease, background-color .35s ease, border-color .35s ease, box-shadow .35s ease;
+}
+.navbar.motion-nav-hidden { transform: translateY(calc(-100% - 12px)); }
+
+/* #ANIMATION-TABS — A short, content-only entry for the existing IDE panels. */
+.ide-body.motion-tab-enter { animation: motion-tab-enter var(--anim-tab-duration) var(--anim-ease) both; }
+@keyframes motion-tab-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* #ANIMATION-PROJECT-TILT — Tiny 3D movement only on existing project thumbnails. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .project-card.motion-tilt-ready:hover img {
+    transform: perspective(1100px) rotateX(var(--motion-tilt-x, 0deg)) rotateY(var(--motion-tilt-y, 0deg)) scale(1.055);
+    will-change: transform;
+  }
+}
+
+/* #ANIMATION-BUTTON-RIPPLE — Pointer ripple uses the existing cyan accent, beneath button content. */
+.btn.motion-ripple-host { isolation: isolate; overflow: hidden; }
+.btn.motion-ripple-host > .motion-button-ripple {
+  position: absolute;
+  z-index: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--anim-primary);
+  opacity: var(--anim-ripple-opacity);
+  transform: translate(-50%, -50%) scale(0);
+  pointer-events: none;
+  animation: motion-button-ripple var(--anim-ripple-duration) var(--anim-ease) both;
+}
+.btn.motion-ripple-host > :not(.motion-button-ripple) { position: relative; z-index: 1; }
+@keyframes motion-button-ripple {
+  to { opacity: 0; transform: translate(-50%, -50%) scale(12); }
+}
+
+/* #ANIMATION-ACCESSIBILITY — Preserve motion-free and touch-safe defaults. */
+@media (prefers-reduced-motion: reduce) {
+  .navbar.motion-nav-ready { transition: none !important; }
+  .navbar.motion-nav-hidden { transform: none !important; }
+  .ide-body.motion-tab-enter { animation: none !important; }
+  .btn.motion-ripple-host > .motion-button-ripple { display: none !important; }
+}
+@media (hover: none), (pointer: coarse) {
+  .project-card.motion-tilt-ready:hover img { transform: none !important; }
+}

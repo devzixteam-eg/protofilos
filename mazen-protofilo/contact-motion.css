@@ -1,0 +1,240 @@
+/* #CONTACT-MOTION / cinematic but lightweight contact entrance */
+.contact-section {
+  position: relative;
+  isolation: isolate;
+  background: transparent !important;
+  background-image: none !important;
+}
+.contact-section .contact-grid { perspective: 1400px; }
+.contact-section .bento-headline,
+.contact-section .vector-contact-card,
+.contact-section .engineered-form {
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: border-color .35s ease, box-shadow .4s ease, background-color .35s ease;
+}
+.contact-section .bento-headline::after,
+.contact-section .vector-contact-card::after,
+.contact-section .engineered-form::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(260px circle at var(--spot-x, 50%) var(--spot-y, 50%), color-mix(in srgb, var(--contact-bento-accent) 15%, transparent), transparent 72%);
+  transition: opacity .32s ease;
+}
+.contact-section .contact-motion-hot::after { opacity: 1; }
+.contact-section .bento-headline > *,
+.contact-section .vector-contact-card > *,
+.contact-section .engineered-form > * { position: relative; z-index: 1; }
+.contact-section .vector-contact-card::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: -35%;
+  bottom: -35%;
+  left: -70%;
+  width: 42%;
+  pointer-events: none;
+  opacity: 0;
+  transform: skewX(-20deg);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--contact-bento-accent) 17%, transparent), transparent);
+}
+.contact-section .vector-contact-card.revealed::before {
+  animation: contact-card-sweep 1.1s cubic-bezier(.2,.7,.2,1) both;
+  animation-delay: .28s;
+}
+.contact-section .vector-contact-card.revealed {
+  animation: contact-card-arrive .82s cubic-bezier(.18,.72,.22,1) both;
+}
+.contact-section .bento-phone-primary.revealed { animation-delay: .05s; }
+.contact-section .bento-phone-secondary.revealed { animation-delay: .17s; }
+.contact-section .bento-email.revealed { animation-delay: .29s; }
+.contact-section .engineered-form.revealed {
+  animation: contact-form-arrive .95s cubic-bezier(.18,.72,.22,1) both;
+  animation-delay: .18s;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--contact-bento-accent) 7%, transparent), var(--contact-bento-shadow);
+}
+.contact-section .bento-headline .section-tag-wrap,
+.contact-section .bento-headline .section-title,
+.contact-section .bento-headline .contact-intro {
+  animation: contact-copy-arrive .75s cubic-bezier(.2,.75,.25,1) both;
+  animation-play-state: paused;
+}
+.contact-section.is-in-view .bento-headline .section-tag-wrap { animation-delay: .12s; animation-play-state: running; }
+.contact-section.is-in-view .bento-headline .section-title { animation-delay: .22s; animation-play-state: running; }
+.contact-section.is-in-view .bento-headline .contact-intro { animation-delay: .4s; animation-play-state: running; }
+.contact-section .form-field-group {
+  animation: contact-field-arrive .58s cubic-bezier(.2,.72,.25,1) both;
+  animation-play-state: paused;
+}
+.contact-section .engineered-form.revealed .form-field-group { animation-play-state: running; }
+.contact-section .engineered-form.revealed .bento-name { animation-delay: .36s; }
+.contact-section .engineered-form.revealed .bento-email-field { animation-delay: .44s; }
+.contact-section .engineered-form.revealed .bento-scope { animation-delay: .52s; }
+.contact-section .form-input:focus,
+.contact-section .form-textarea:focus {
+  border-color: color-mix(in srgb, var(--contact-bento-accent) 72%, white);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--contact-bento-accent) 12%, transparent), 0 0 24px color-mix(in srgb, var(--contact-bento-accent) 11%, transparent);
+  transition: border-color .25s ease, box-shadow .3s ease, background .25s ease;
+}
+.contact-section .vector-contact-card:hover {
+  border-color: color-mix(in srgb, var(--contact-bento-accent) 48%, var(--contact-bento-border));
+  box-shadow: 0 22px 55px color-mix(in srgb, var(--contact-bento-accent) 12%, transparent);
+}
+@keyframes contact-card-sweep {
+  0% { left: -70%; opacity: 0; }
+  15% { opacity: .9; }
+  100% { left: 135%; opacity: 0; }
+}
+@keyframes contact-card-arrive {
+  0% { clip-path: inset(0 0 22% 0 round 24px); filter: brightness(.76); }
+  100% { clip-path: inset(0 0 0 0 round 24px); filter: brightness(1); }
+}
+@keyframes contact-form-arrive {
+  0% { clip-path: inset(0 0 0 12% round 24px); filter: brightness(.78); }
+  100% { clip-path: inset(0 0 0 0 round 24px); filter: brightness(1); }
+}
+@keyframes contact-copy-arrive {
+  from { opacity: 0; filter: blur(4px); }
+  to { opacity: 1; filter: blur(0); }
+}
+@keyframes contact-field-arrive {
+  from { opacity: .4; filter: blur(2px); }
+  to { opacity: 1; filter: blur(0); }
+}
+/* Supplemental actions and social links stay within the existing contact bento grid. */
+.contact-section .contact-grid.contact-bento {
+  grid-template-rows: minmax(270px, 1fr) minmax(220px, 1fr) auto auto !important;
+  background: transparent !important;
+  background-image: none !important;
+}
+.contact-section .contact-links-panel {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+  min-width: 0;
+  padding: 18px 22px;
+  border: 1px solid var(--contact-bento-border);
+  border-radius: 20px;
+  background: var(--contact-bento-surface);
+  box-shadow: var(--contact-bento-shadow);
+}
+.contact-section .contact-action-links,
+.contact-section .contact-socials {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.contact-section .contact-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--contact-bento-border);
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--contact-bento-surface) 88%, var(--contact-bento-accent));
+  color: var(--contact-bento-ink);
+  font: 650 13px/1.3 var(--font-en, system-ui, sans-serif);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+.contact-section .contact-cta svg { flex: 0 0 19px; width: 19px; height: 19px; color: var(--contact-bento-accent); }
+.contact-section .contact-cta:hover {
+  transform: translateY(-3px);
+  border-color: var(--contact-bento-accent);
+  color: var(--contact-bento-accent);
+  box-shadow: 0 9px 22px color-mix(in srgb, var(--contact-bento-accent) 14%, transparent);
+}
+.contact-section .contact-socials { gap: 8px; }
+.contact-section .contact-socials a {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  border: 1px solid var(--contact-bento-border);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--contact-bento-surface) 86%, var(--contact-bento-accent));
+  color: var(--contact-bento-muted);
+  transition: transform .22s ease, border-color .22s ease, color .22s ease, background .22s ease, box-shadow .22s ease;
+}
+.contact-section .contact-socials svg { width: 19px; height: 19px; }
+.contact-section .contact-socials a:hover {
+  transform: translateY(-4px);
+  border-color: var(--contact-bento-accent);
+  background: color-mix(in srgb, var(--contact-bento-accent) 12%, var(--contact-bento-surface));
+  color: var(--contact-bento-accent);
+  box-shadow: 0 8px 18px color-mix(in srgb, var(--contact-bento-accent) 18%, transparent);
+}
+.contact-section .contact-links-panel a:focus-visible,
+.footer .devzix-credit a:focus-visible {
+  outline: 2px solid var(--contact-bento-accent, var(--cyan, #19E6C1));
+  outline-offset: 3px;
+}
+.contact-section .engineered-form.bento-form { grid-row: 4; }
+.footer .devzix-credit {
+  margin: 14px 0 0;
+  padding: 0 16px;
+  color: var(--text-mid, #9AA6BF);
+  font-size: 11px;
+  line-height: 1.6;
+  text-align: center;
+}
+.footer .devzix-credit a {
+  color: var(--contact-bento-accent, var(--cyan, #19E6C1));
+  text-decoration: none;
+  transition: color .2s ease;
+}
+.footer .devzix-credit a:hover { color: var(--text-high, #F6F8FF); }
+html[dir="rtl"] .contact-section .contact-action-links { direction: ltr; }
+html[dir="rtl"] .contact-section .contact-cta span { font-family: 'Tajawal', sans-serif; }
+@media (max-width: 1100px) {
+  .contact-section .contact-grid.contact-bento { grid-template-rows: auto !important; }
+  .contact-section .contact-links-panel,
+  .contact-section .engineered-form.bento-form { grid-row: auto; }
+}
+@media (max-width: 640px) {
+  .contact-section .contact-links-panel { align-items: stretch; flex-direction: column; padding: 16px; }
+  .contact-section .contact-action-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .contact-section .contact-cta { min-width: 0; white-space: normal; }
+  .contact-section .contact-visit { grid-column: 1 / -1; }
+  .contact-section .contact-socials { justify-content: center; }
+  .contact-section .engineered-form.bento-form { grid-row: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-section .contact-cta,
+  .contact-section .contact-socials a { transition: none !important; }
+  .contact-section .contact-cta:hover,
+  .contact-section .contact-socials a:hover { transform: none !important; }
+}
+@media (max-width: 760px) {
+  .contact-section .contact-grid { perspective: none; }
+  .contact-section .vector-contact-card:hover { transform: translateY(-2px); }
+  .contact-section .bento-headline,
+  .contact-section .vector-contact-card,
+  .contact-section .engineered-form { transform-style: flat; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-section .bento-headline::after,
+  .contact-section .vector-contact-card::after,
+  .contact-section .engineered-form::after { transition: none; }
+  .contact-section .vector-contact-card.revealed,
+  .contact-section .vector-contact-card.revealed::before,
+  .contact-section .engineered-form.revealed,
+  .contact-section.is-in-view .bento-headline .section-tag-wrap,
+  .contact-section.is-in-view .bento-headline .section-title,
+  .contact-section.is-in-view .bento-headline .contact-intro,
+  .contact-section .engineered-form.revealed .form-field-group { animation: none !important; }
+}

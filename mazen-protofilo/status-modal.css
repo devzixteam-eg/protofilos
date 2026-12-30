@@ -1,0 +1,117 @@
+/* #STATUS-MODAL / shared, accessible status popup */
+.status-modal[hidden] { display: none !important; }
+.status-modal {
+  position: fixed;
+  z-index: 100000;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  box-sizing: border-box;
+  opacity: 0;
+  transition: opacity .22s ease;
+}
+.status-modal.is-open { opacity: 1; }
+.status-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(3, 8, 20, .72);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+}
+.status-modal-card {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: min(90vw, 380px);
+  max-width: 100%;
+  max-height: 85vh;
+  max-height: 85dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: auto;
+  padding: clamp(20px, 5vw, 30px);
+  padding-top: clamp(54px, 12vw, 64px);
+  border: 2.5px solid #1e90ff;
+  border-radius: 23px;
+  background: var(--surface-card, #101827);
+  color: var(--text-high, #f6f8ff);
+  box-shadow: 0 0 0 1px rgba(30,144,255,.18), 0 0 42px rgba(30,144,255,.28), 0 24px 80px rgba(0,0,0,.36);
+  text-align: center;
+  opacity: 0;
+  transform: translateY(12px) scale(.94);
+  transition: opacity .24s ease, transform .28s cubic-bezier(.2,.8,.2,1);
+}
+.status-modal.is-open .status-modal-card { opacity: 1; transform: translateY(0) scale(1); }
+.status-modal-close {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-end: 8px;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid var(--border-subtle, rgba(148,163,184,.3));
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface-card, #101827) 82%, #1e90ff);
+  color: var(--text-high, #f6f8ff);
+  cursor: pointer;
+  transition: border-color .2s ease, color .2s ease, transform .2s ease, background .2s ease;
+}
+.status-modal-close:hover { transform: rotate(5deg); border-color: #1e90ff; color: #49aaff; }
+.status-modal-close svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.status-modal-icon {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 16px;
+  border: 1px solid rgba(30,144,255,.46);
+  border-radius: 18px;
+  background: rgba(30,144,255,.12);
+  color: #42a5ff;
+  box-shadow: 0 0 26px rgba(30,144,255,.13);
+}
+.status-modal-icon svg { width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.status-modal-title { margin: 0 0 10px; color: var(--text-high, #f6f8ff); font-size: clamp(20px, 5vw, 24px); line-height: 1.35; font-weight: 800; }
+.status-modal-message { margin: 0 auto 22px; max-width: 31ch; color: var(--text-mid, #aab6ca); font-size: 15px; line-height: 1.8; overflow-wrap: anywhere; }
+.status-modal-ok {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 112px;
+  min-height: 48px;
+  padding: 10px 22px;
+  border: 1px solid #1e90ff;
+  border-radius: 14px;
+  background: #147fe0;
+  color: #fff;
+  font: 700 15px/1.2 var(--font-en, system-ui, sans-serif);
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(30,144,255,.22);
+  transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+}
+.status-modal-ok:hover { transform: translateY(-2px); background: #0871d0; box-shadow: 0 10px 26px rgba(30,144,255,.32); }
+.status-modal :focus-visible { outline: 3px solid #64b5ff; outline-offset: 3px; }
+html[dir="rtl"] .status-modal { font-family: 'Tajawal', sans-serif; }
+:root[data-theme="light"] .status-modal-card { background: #fff; color: #15253b; box-shadow: 0 0 0 1px rgba(30,144,255,.18), 0 0 42px rgba(30,144,255,.2), 0 24px 80px rgba(15,23,42,.22); }
+:root[data-theme="light"] .status-modal-title { color: #14243a; }
+:root[data-theme="light"] .status-modal-message { color: #475569; }
+:root[data-theme="light"] .status-modal-close { background: #f5faff; color: #18324e; }
+@media (max-width: 380px) {
+  .status-modal { padding: 10px; }
+  .status-modal-card { width: min(90vw, 380px); padding-inline: 18px; }
+}
+@media (max-height: 420px) {
+  .status-modal { align-items: flex-start; }
+  .status-modal-card { margin-block: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .status-modal, .status-modal-card, .status-modal-close, .status-modal-ok { transition: none !important; }
+  .status-modal-card, .status-modal.is-open .status-modal-card { transform: none; }
+  .status-modal-close:hover, .status-modal-ok:hover { transform: none; }
+}

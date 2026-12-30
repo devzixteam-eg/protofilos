@@ -1,0 +1,388 @@
+/* ============ TABLE OF CONTENTS | فهرس الملف ============
+   #INTRO                              › أنماط المقدمة السينمائية | Two-act cinematic intro.  All selectors are scoped to the overlay.
+   #INTRO-PHOTO                        › إطار الصورة | Profile photo frame.
+   #INTRO-EDITOR                       › محرر بايثون | Python editor styles.
+   #RESPONSIVE-INTRO-CSS-01            › قواعد استجابة الشاشة 1 | Responsive media query 1
+   #RESPONSIVE                         › تخطيطات المقدمة المتجاوبة | Responsive intro layouts.
+   #RESPONSIVE-INTRO-CSS-02            › قواعد استجابة الشاشة 2 | Responsive media query 2
+   #RESPONSIVE-INTRO-CSS-03            › قواعد استجابة الشاشة 3 | Responsive media query 3
+   #ACCESSIBILITY                      › الحركة المخففة | Reduced motion.
+   #RESPONSIVE-INTRO-CSS-04            › قواعد استجابة الشاشة 4 | Responsive media query 4
+   #RESPONSIVE-INTRO-CSS-05            › قواعد استجابة الشاشة 5 | Responsive media query 5
+   #INTRO-ACT-TWO                      › تكديس محرر الهاتف | Compact mobile editor stack.
+   #RESPONSIVE-INTRO-CSS-06            › قواعد استجابة الشاشة 6 | Responsive media query 6
+   #RESPONSIVE-INTRO-CSS-07            › قواعد استجابة الشاشة 7 | Responsive media query 7
+   #INTRO-OUTPUT                       › ارتفاع مخرجات البرنامج | Fit complete program output.
+   #RESPONSIVE-INTRO-CSS-08            › قواعد استجابة الشاشة 8 | Responsive media query 8
+   #RESPONSIVE-INTRO-CSS-09            › قواعد استجابة الشاشة 9 | Responsive media query 9
+   #INTRO-ACT-ONE                      › عنوان المشهد الأول | Act-one title treatment.
+   #RESPONSIVE-INTRO-CSS-10            › قواعد استجابة الشاشة 10 | Responsive media query 10
+   #RESPONSIVE-INTRO-CSS-11            › قواعد استجابة الشاشة 11 | Responsive media query 11
+   #INTRO-CANVAS                       › برق خفيف ونجوم ثابتة | Lightweight lightning and cached stars.
+   #INTRO-ANIMATION-INTRO-STARS-PULSE  › إطار الحركة intro-stars-pulse | intro-stars-pulse keyframes
+   #INTRO-ANIMATION-INTRO-MICRO-SHAKE  › إطار الحركة intro-micro-shake | intro-micro-shake keyframes
+   ======================================================== */
+
+/* #INTRO › أنماط المقدمة السينمائية | Two-act cinematic intro.  All selectors are scoped to the overlay. */
+.cinematic-intro{position:fixed;inset:0;z-index:21000;display:grid;place-items:center;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse 48% 55% at 51% 50%,rgba(13,34,88,.34),transparent 72%),radial-gradient(circle at 7% 3%,rgba(15,49,127,.2),transparent 42%),linear-gradient(145deg,#010207 0%,#040918 49%,#010207 100%);color:var(--text-high);direction:ltr;text-align:left;font-family:var(--font-en);visibility:visible;opacity:1;animation:intro-css-failsafe 3.5s steps(1,end) forwards}
+.cinematic-intro.intro-ready{animation:none;visibility:visible}.cinematic-intro.is-removed{display:none!important}@keyframes intro-css-failsafe{to{visibility:hidden;pointer-events:none}}
+.intro-act-one{position:absolute;inset:0;z-index:1;display:grid;place-items:center;overflow:hidden;background:transparent;transition:opacity .55s var(--ease-out),transform .75s var(--ease-out)}
+.intro-lightning-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:1;pointer-events:none}.intro-act-one.is-leaving{opacity:0;transform:scale(.94);pointer-events:none}.intro-title.is-lightning-hit{filter:brightness(1.48);text-shadow:0 0 22px rgba(92,155,255,.55)}.intro-cosmic-glow{position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 22%,rgba(0,0,0,.6) 100%)}.intro-act-one-content{position:relative;z-index:2;width:min(94vw,1200px);padding:40px 16px;text-align:center;transform-style:preserve-3d}.intro-overline{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 25px;color:#93a8ce;font:500 9px/1.4 var(--font-mono);letter-spacing:.22em}.intro-overline-mark{width:7px;height:7px;border-radius:50%;background:#69a1ff;box-shadow:0 0 16px #3f80ff}.intro-loading-row{width:min(390px,74vw);margin:31px auto 10px;display:flex;align-items:center;gap:5px;color:#a7b7d6;font:500 10px/1.5 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;text-align:left}.intro-loading-row strong{margin-inline-start:auto;min-width:38px;color:#edf4ff;font-weight:500;text-align:right}.intro-ellipsis{color:#70a5ff;letter-spacing:.14em}.intro-loading-track{width:min(390px,74vw);height:2px;margin:0 auto;overflow:hidden;background:rgba(142,172,232,.22);box-shadow:0 0 10px rgba(57,118,255,.12)}.intro-loading-track span{display:block;width:100%;height:100%;transform:scaleX(0);transform-origin:left center;background:linear-gradient(90deg,#2464ff,#a9c9ff);box-shadow:0 0 14px #4c86ff}.intro-final-energy{animation:intro-energy .4s var(--ease-out) both}@keyframes intro-energy{50%{filter:brightness(1.65);box-shadow:0 0 28px #80b6ff}}
+.intro-act-two{position:absolute;inset:0;z-index:2;display:none;place-items:center;overflow:auto;padding:50px 0 68px;background:radial-gradient(ellipse at 53% 46%,rgba(18,34,70,.18),transparent 62%)}.intro-act-two.is-active{display:grid}.intro-layout{width:min(92vw,980px);max-height:calc(100svh - 118px);display:grid;grid-template-columns:205px minmax(0,1fr);gap:clamp(18px,3vw,34px);align-items:center;direction:ltr}.intro-profile{position:relative;z-index:2;margin:0;display:flex;flex-direction:column;align-items:center;gap:13px}/* #INTRO-PHOTO › إطار الصورة | Profile photo frame. */
+.intro-photo-orbit{position:relative;width:clamp(145px,17vw,196px);aspect-ratio:1;display:grid;place-items:center}.intro-photo-frame{position:relative;z-index:1;width:86%;height:86%;overflow:hidden;border-radius:50%;background:var(--bg-secondary);clip-path:inset(50% 50% 50% 50% round 50%);will-change:transform,clip-path}.intro-photo{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center 35%}.intro-scan-ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible;color:var(--cyan);animation:intro-ring-rotate 9s var(--ease-out) infinite}.intro-scan-ring circle{fill:none;stroke:currentColor;stroke-width:1;stroke-dasharray:2 7;opacity:.9}.intro-scan-ring circle+circle{stroke-dasharray:1 9;opacity:.48;animation:intro-ring-reverse 12s var(--ease-out) infinite}@keyframes intro-ring-rotate{to{transform:rotate(360deg)}}@keyframes intro-ring-reverse{to{transform:rotate(-360deg)}}.intro-profile figcaption{color:var(--text-low);font:9px/1.4 var(--font-mono);letter-spacing:.02em;white-space:nowrap}
+/* #INTRO-EDITOR › محرر بايثون | Python editor styles. */
+.intro-editor{position:relative;min-width:0;width:100%;max-height:calc(100svh - 118px);overflow:hidden;border:1px solid var(--border-highlight);border-radius:12px;background:var(--surface-card);box-shadow:var(--shadow-subtle);direction:ltr;text-align:left;font-family:var(--font-mono)}.intro-titlebar{height:40px;padding:0 13px;display:flex;align-items:center;gap:13px;border-bottom:1px solid var(--border-subtle);background:var(--bg-secondary);color:var(--text-low);font:10px var(--font-mono)}.intro-window-dots{display:flex;align-items:center;gap:5px}.intro-window-dots i{width:8px;height:8px;border-radius:50%;background:#ff647c;opacity:.9}.intro-window-dots i:nth-child(2){background:#f4c66c}.intro-window-dots i:nth-child(3){background:#53d79a}.intro-file-tab{align-self:stretch;display:flex;align-items:center;padding:0 12px;border-bottom:1px solid var(--cyan);background:var(--surface-card);color:var(--text-high)}.intro-editor-status{margin-inline-start:auto;color:var(--text-low);font-size:9px}.intro-code-scroll{height:min(39vh,365px);min-height:225px;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--cyan-border) transparent;background:var(--surface-input)}.intro-code-layout{min-height:100%;display:grid;grid-template-columns:43px minmax(0,1fr);align-items:start;padding:13px 12px 13px 0}.intro-line-numbers,.intro-code{margin:0;font:clamp(11px,2.9vw,14px)/1.62 var(--font-mono);tab-size:4;white-space:pre-wrap;overflow-wrap:anywhere}.intro-line-numbers{padding-inline-end:12px;border-inline-end:1px solid var(--border-subtle);color:var(--text-low);opacity:.57;text-align:right;user-select:none}.intro-code{min-width:0;padding-inline-start:13px;color:var(--text-mid)}.intro-code code{font:inherit;color:inherit}.intro-syn-keyword{color:var(--cyan)}.intro-syn-string{color:#a5d6ff}.intro-syn-number{color:#c4a7ff}.intro-syn-comment{color:var(--text-low);font-style:italic}.intro-syn-function{color:#f7d794}.intro-syn-self{color:#f2a9c5}.intro-caret{display:inline-block;width:.58em;height:1.15em;margin-inline-start:2px;background:var(--cyan);vertical-align:-.2em;animation:intro-caret-blink .8s steps(2,end) infinite}@keyframes intro-caret-blink{50%{opacity:0}}
+.intro-editor-footer{min-height:50px;padding:7px 12px 7px 15px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border-subtle);color:var(--text-low);font:9px var(--font-mono)}.intro-run{position:relative;isolation:isolate;min-width:78px;padding:8px 13px;display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--cyan-border);border-radius:6px;background:var(--cyan);color:var(--text-inverse);font:600 12px var(--font-mono);opacity:0;transform:scale(.5);pointer-events:none;cursor:pointer}.intro-run.is-ready{pointer-events:auto}.intro-run:before{content:"";position:absolute;inset:-6px;z-index:-1;border:1px solid var(--cyan);border-radius:9px;opacity:0;animation:intro-run-pulse 1.35s var(--ease-out) infinite}.intro-run svg{width:14px;height:14px;fill:currentColor}.intro-run:hover{filter:brightness(1.12)}.intro-run.is-pointed{box-shadow:0 0 18px var(--cyan-glow);filter:brightness(1.12)}@keyframes intro-run-pulse{to{transform:scale(1.32);opacity:0}}
+.intro-terminal{display:none;min-height:0;border-top:1px solid var(--border-subtle);background:var(--bg-secondary);opacity:0;transform:translateY(20px)}.intro-terminal.is-visible{display:block}.intro-terminal-head{display:flex;justify-content:space-between;padding:8px 14px;border-bottom:1px solid var(--border-subtle);color:var(--text-low);font:9px var(--font-mono);letter-spacing:.08em}.intro-terminal-output{max-height:165px;min-height:45px;overflow:auto;padding:10px 15px 13px;color:var(--text-mid);font:clamp(10px,2.5vw,12px)/1.75 var(--font-mono);white-space:pre-wrap;overflow-wrap:anywhere}.intro-command{margin-bottom:3px;color:var(--text-high);opacity:0}.intro-output-line{min-height:1.75em;color:var(--text-mid)}.intro-output-line.intro-granted{color:var(--cyan);font-weight:700;text-shadow:1px 0 var(--cyan),-1px 0 var(--text-high)}.intro-output-line.intro-granted:after{content:" ▍";color:var(--cyan);animation:intro-caret-blink .8s steps(2,end) infinite}.intro-ripple{position:absolute;z-index:-1;width:20px;height:20px;border:1px solid var(--cyan);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%)}.intro-fake-cursor{position:fixed;left:0;top:0;z-index:7;width:25px;height:31px;overflow:visible;opacity:0;pointer-events:none;will-change:transform}.intro-skip{position:absolute;left:50%;bottom:clamp(19px,3.4vh,34px);z-index:20;transform:translateX(-50%);padding:8px 12px;border:1px solid var(--border-subtle);border-radius:999px;background:rgba(4,8,19,.72);color:var(--text-low);font:9px var(--font-mono);letter-spacing:.02em;cursor:pointer;transition:color .2s var(--ease-out),border-color .2s var(--ease-out),background .2s var(--ease-out)}.intro-skip:hover,.intro-skip:focus-visible{border-color:var(--cyan);background:var(--cyan-dim);color:var(--text-high)}.intro-skip span{margin-inline-start:5px;color:var(--cyan)}
+.intro-flash{position:absolute;inset:0;z-index:12;pointer-events:none;background:#dceaff;opacity:0}.intro-flash.is-striking{animation:intro-flash .24s ease-out both}.intro-flash.is-final{animation:intro-final-flash .48s ease-out both}@keyframes intro-flash{0%{opacity:.5}100%{opacity:0}}@keyframes intro-final-flash{0%{opacity:0}20%{opacity:.98}100%{opacity:0}}.intro-crack-half{position:absolute;top:0;z-index:10;width:52%;height:100%;visibility:hidden;background:radial-gradient(ellipse at center,rgba(23,43,88,.45),transparent 68%),linear-gradient(145deg,#02040a,#070e20 70%,#02040a);pointer-events:none}.intro-crack-left{left:0;clip-path:polygon(0 0,100% 0,94% 9%,100% 18%,92% 27%,99% 37%,92% 47%,100% 57%,93% 68%,100% 78%,92% 88%,99% 95%,94% 100%,0 100%);border-right:1px solid rgba(139,185,255,.8);box-shadow:20px 0 55px rgba(48,112,255,.26)}.intro-crack-right{right:0;clip-path:polygon(0 0,100% 0,100% 100%,6% 100%,1% 95%,8% 88%,0 78%,7% 68%,0 57%,8% 47%,1% 37%,8% 27%,1% 18%,7% 9%);border-left:1px solid rgba(139,185,255,.8);box-shadow:-20px 0 55px rgba(48,112,255,.26)}.cinematic-intro.is-opening .intro-crack-half{visibility:visible}.cinematic-intro.is-opening .intro-act-two{overflow:visible}.cinematic-intro.is-glitch .intro-editor{animation:intro-glitch .15s steps(2,end) both}@keyframes intro-glitch{0%{transform:translateX(0)}35%{transform:translateX(-2px);filter:brightness(1.4)}70%{transform:translateX(2px)}100%{transform:translateX(0);filter:none}}
+/* #RESPONSIVE-INTRO-CSS-01 › قواعد استجابة الشاشة 1 | Responsive media query 1 */
+/* #RESPONSIVE › تخطيطات المقدمة المتجاوبة | Responsive intro layouts. */
+@media(max-width:700px){.intro-act-two{padding:28px 0 66px}.intro-layout{width:92vw;max-height:calc(100svh - 100px);grid-template-columns:minmax(0,1fr);gap:10px;overflow:auto;align-content:center}.intro-profile{order:-1;gap:5px}.intro-photo-orbit{width:clamp(94px,24vw,132px)}.intro-profile figcaption{font-size:8px}.intro-code-scroll{height:min(37vh,310px);min-height:170px}.intro-code-layout{grid-template-columns:35px minmax(0,1fr);padding-block:10px}.intro-line-numbers{padding-inline-end:8px}.intro-code{padding-inline-start:9px;font-size:clamp(11px,2.9vw,14px);line-height:1.55}.intro-terminal-output{max-height:125px}.intro-titlebar{height:36px}.intro-skip{bottom:12px}}
+/* #RESPONSIVE-INTRO-CSS-02 › قواعد استجابة الشاشة 2 | Responsive media query 2 */
+@media(max-width:420px){.intro-overline{margin-bottom:19px;font-size:8px}.intro-code-layout{grid-template-columns:29px minmax(0,1fr);padding-inline-end:8px}.intro-line-numbers{padding-inline-end:6px}.intro-code{padding-inline-start:7px}.intro-editor-footer{min-height:43px}.intro-run{min-width:68px;padding:7px 10px}}
+/* #RESPONSIVE-INTRO-CSS-03 › قواعد استجابة الشاشة 3 | Responsive media query 3 */
+/* #ACCESSIBILITY › الحركة المخففة | Reduced motion. */
+@media(prefers-reduced-motion:reduce){.intro-scan-ring,.intro-scan-ring circle+circle,.intro-run:before,.intro-caret,.intro-output-line.intro-granted:after{animation:none!important}.intro-act-one,.intro-act-two,.intro-profile,.intro-editor{transition:none!important}.intro-photo-frame{clip-path:none}}
+
+
+/* #INTRO › إعدادات إطار المقدمة | Focused intro viewport and responsive layout overrides. */
+.cinematic-intro {
+  box-sizing: border-box;
+  width: 100vw;
+  height: 100vh;
+  height: 100svh;
+  height: 100dvh;
+}
+.cinematic-intro *,
+.cinematic-intro *::before,
+.cinematic-intro *::after { box-sizing: border-box; }
+.intro-act-one-content { width: min(100%, 1200px); }
+.intro-photo-orbit { flex:0 0 auto; aspect-ratio:1 / 1; }
+.intro-photo-frame { width:86%; height:auto; aspect-ratio:1 / 1; flex:0 0 auto; border-radius:50%; }
+.intro-photo { display:block; width:100%; height:100%; aspect-ratio:1 / 1; border-radius:50%; object-fit:cover; flex-shrink:0; }
+.intro-editor { display:flex; flex-direction:column; min-height:0; overflow:hidden; }
+.intro-titlebar, .intro-editor-footer, .intro-terminal-head { flex:0 0 auto; }
+.intro-code-scroll { flex:0 1 auto; min-height:0; height:86px; overflow:hidden; scrollbar-width:none; }
+.intro-code-layout { min-height:0; grid-template-columns:36px minmax(0,1fr); padding:8px 10px 8px 0; }
+.intro-line-numbers, .intro-code { font:clamp(10px,1.2vw,13px)/1.45 var(--font-mono); }
+.intro-line-numbers { white-space:pre; }
+.intro-code { min-width:0; white-space:pre-wrap; overflow-wrap:anywhere; }
+.intro-editor.has-terminal .intro-code-scroll { height:74px; }
+.intro-terminal.is-visible { display:flex; flex:0 0 auto; flex-direction:column; min-height:0; height:132px; overflow:hidden; }
+.intro-terminal-output { flex:1 1 auto; min-height:0; max-height:none; overflow:hidden; scrollbar-width:none; font-size:clamp(10px,1.1vw,12px); line-height:1.45; }
+.intro-command { opacity:0; }
+.intro-skip { bottom:max(12px, env(safe-area-inset-bottom)); }
+
+/* #RESPONSIVE-INTRO-CSS-04 › قواعد استجابة الشاشة 4 | Responsive media query 4 */
+@media (max-width:768px) {
+  .intro-act-one-content { width:100%; padding:30px 14px; }
+  .intro-act-two {
+    display:none;
+    height:100%;
+    padding: max(8px,env(safe-area-inset-top)) 12px calc(44px + env(safe-area-inset-bottom));
+    overflow:hidden;
+    align-items:stretch;
+    justify-content:flex-start;
+  }
+  .intro-act-two.is-active { display:flex; }
+  .intro-layout {
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    justify-content:flex-start;
+    gap:clamp(4px,1.4vh,9px);
+    width:100%;
+    height:100%;
+    max-height:100%;
+    min-height:0;
+    overflow:hidden;
+  }
+  .intro-profile { flex:0 0 auto; gap:3px; min-height:0; }
+  .intro-photo-orbit { width:clamp(84px,24vw,110px); height:auto; aspect-ratio:1 / 1; }
+  .intro-photo-frame { width:86%; height:auto; aspect-ratio:1 / 1; border-radius:50%; }
+  .intro-photo { width:100%; height:100%; aspect-ratio:1 / 1; border-radius:50%; object-fit:cover; }
+  .intro-profile figcaption { font-size:8px; line-height:1.1; }
+  .intro-editor { flex:1 1 0; width:100%; max-height:none; min-height:0; }
+  .intro-titlebar { height:32px; min-height:32px; }
+  .intro-code-scroll { flex:0 1 auto; width:100%; height:76px; min-height:0; }
+  .intro-editor.has-terminal .intro-code-scroll { height:64px; }
+  .intro-code-layout { grid-template-columns:30px minmax(0,1fr); padding:6px 8px 6px 0; }
+  .intro-line-numbers, .intro-code { font:clamp(9px,3vw,13px)/1.4 var(--font-mono); }
+  .intro-line-numbers { padding-inline-end:7px; }
+  .intro-code { padding-inline-start:8px; }
+  .intro-editor-footer { min-height:38px; padding:5px 10px; }
+  .intro-run { min-width:68px; padding:6px 10px; }
+  .intro-terminal.is-visible { flex:0 0 auto; height:clamp(100px,21svh,132px); }
+  .intro-terminal-head { padding:6px 10px; }
+  .intro-terminal-output { padding:7px 10px 8px; font:clamp(9px,2.5vw,11px)/1.4 var(--font-mono); }
+  .intro-skip { bottom:max(10px,env(safe-area-inset-bottom)); }
+}
+
+/* #RESPONSIVE-INTRO-CSS-05 › قواعد استجابة الشاشة 5 | Responsive media query 5 */
+@media (max-width:768px) and (max-height:500px) {
+  .intro-act-two { padding-top:max(3px,env(safe-area-inset-top)); padding-bottom:calc(39px + env(safe-area-inset-bottom)); }
+  .intro-layout { gap:3px; }
+  .intro-photo-orbit { width:64px; }
+  .intro-profile figcaption { display:none; }
+  .intro-titlebar { height:28px; min-height:28px; }
+  .intro-code-scroll { height:54px; }
+  .intro-editor.has-terminal .intro-code-scroll { height:48px; }
+  .intro-code-layout { padding-top:3px; padding-bottom:3px; }
+  .intro-editor-footer { min-height:32px; }
+  .intro-terminal.is-visible { height:82px; }
+  .intro-terminal-head { padding-top:4px; padding-bottom:4px; }
+  .intro-terminal-output { padding-top:4px; padding-bottom:4px; line-height:1.25; }
+}
+
+
+/* #INTRO-ACT-TWO › تكديس محرر الهاتف | Compact mobile editor stack. */
+/* #RESPONSIVE-INTRO-CSS-06 › قواعد استجابة الشاشة 6 | Responsive media query 6 */
+@media (max-width:768px) {
+  .intro-layout { justify-content:center; }
+  .intro-editor { flex:0 1 auto; }
+  .intro-terminal.is-visible { flex:0 0 auto; max-height:clamp(100px,21svh,132px); }
+}
+/* #RESPONSIVE-INTRO-CSS-07 › قواعد استجابة الشاشة 7 | Responsive media query 7 */
+@media (max-width:768px) and (max-height:500px) {
+  .intro-terminal.is-visible { flex-basis:82px; max-height:82px; }
+}
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+}
+
+/* #INTRO-OUTPUT › ارتفاع مخرجات البرنامج | Fit complete program output. */
+.intro-editor.has-terminal {
+  height: auto;
+  max-height: none;
+  overflow: visible;
+}
+.intro-editor.has-terminal .intro-code-scroll {
+  flex: 0 1 auto;
+  min-height: 0;
+  height: clamp(52px, 10vh, 68px);
+}
+.intro-terminal.is-visible {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  overflow: visible;
+}
+.intro-terminal-output {
+  flex: 0 0 auto;
+  width: 100%;
+  height: auto;
+  min-height: calc(5 * 1.6em + 24px);
+  max-height: none;
+  overflow: visible;
+  padding: 8px 10px 12px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  scrollbar-width: none;
+}
+/* #RESPONSIVE-INTRO-CSS-08 › قواعد استجابة الشاشة 8 | Responsive media query 8 */
+@media (max-width: 768px) {
+  .intro-editor.has-terminal .intro-code-scroll { height: clamp(50px, 9vh, 62px); }
+  .intro-terminal-output { min-height: calc(5 * 1.6em + 24px); line-height: 1.6; }
+}
+/* #RESPONSIVE-INTRO-CSS-09 › قواعد استجابة الشاشة 9 | Responsive media query 9 */
+@media (max-width: 768px) and (max-height: 500px) {
+  .intro-act-two { padding-bottom: calc(34px + env(safe-area-inset-bottom)); }
+  .intro-photo-orbit { width: 46px; }
+  .intro-layout { gap: 2px; }
+  .intro-titlebar { height: 28px; min-height: 28px; }
+  .intro-editor.has-terminal .intro-code-scroll { height: 42px; }
+  .intro-editor-footer { min-height: 30px; }
+  .intro-terminal-head { padding-top: 4px; padding-bottom: 4px; }
+  .intro-terminal-output {
+    min-height: calc(5 * 1.6em + 24px);
+    padding-top: 4px;
+    padding-bottom: 12px;
+    line-height: 1.6;
+  }
+}
+
+
+/* #INTRO-ACT-ONE › عنوان المشهد الأول | Act-one title treatment. */
+.intro-title {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .1em;
+  margin: 0;
+  overflow: visible;
+  text-align: center;
+  direction: ltr;
+  line-height: 1.1;
+  font-family: var(--font-en);
+  font-weight: 800;
+  font-size: clamp(30px, 8vw, 96px);
+}
+.intro-title .line {
+  display: block;
+  max-width: 100%;
+  white-space: nowrap;
+  opacity: 1;
+  visibility: visible;
+  overflow: visible;
+}
+.intro-title .line-1 { color: #fff; }
+.intro-title .line-2 {
+  color: #3b82f6;
+  background: linear-gradient(90deg, #60a5fa, #2563eb);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding-bottom: .08em;
+}
+.intro-title.is-lightning-hit {
+  filter: brightness(1.35);
+  text-shadow: 0 0 16px rgba(92,155,255,.45);
+}
+/* #RESPONSIVE-INTRO-CSS-10 › قواعد استجابة الشاشة 10 | Responsive media query 10 */
+@media (max-width: 768px) {
+  .intro-title { font-size: clamp(30px, 9vw, 52px); }
+}
+/* #RESPONSIVE-INTRO-CSS-11 › قواعد استجابة الشاشة 11 | Responsive media query 11 */
+@media (max-width: 420px) {
+  .intro-title .line { white-space: normal; }
+}
+
+/* #INTRO-CANVAS › برق خفيف ونجوم ثابتة | Lightweight lightning and cached stars. */
+.intro-stars-canvas,
+.intro-lightning-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.intro-stars-canvas {
+  z-index: 0;
+  opacity: .88;
+  animation: intro-stars-pulse 3.6s ease-in-out infinite alternate;
+}
+.intro-lightning-canvas { z-index: 1; opacity: 1; }
+/* #INTRO-ANIMATION-INTRO-STARS-PULSE › إطار الحركة intro-stars-pulse | intro-stars-pulse keyframes */
+@keyframes intro-stars-pulse { from { opacity: .72; } to { opacity: .96; } }
+.intro-act-one-content { z-index: 2; }
+.intro-flash { z-index: 1; }
+.intro-act-one-content.is-shaking { animation: intro-micro-shake 150ms ease-out; }
+/* #INTRO-ANIMATION-INTRO-MICRO-SHAKE › إطار الحركة intro-micro-shake | intro-micro-shake keyframes */
+@keyframes intro-micro-shake {
+  0% { transform: translate3d(0,0,0); }
+  25% { transform: translate3d(-3px,1px,0); }
+  55% { transform: translate3d(2px,-1px,0); }
+  100% { transform: translate3d(0,0,0); }
+}
+.cinematic-intro.is-exiting { pointer-events: none; }
+
+/* #INTRO-AUDIO › واجهة تحكم صوت المقدمة | Intro audio controls */
+.intro-controls{position:absolute;left:50%;bottom:max(12px,env(safe-area-inset-bottom));z-index:21;display:flex;align-items:center;justify-content:center;gap:8px;transform:translateX(-50%);}
+.intro-controls .intro-skip{position:static;left:auto;bottom:auto;transform:none;white-space:nowrap;}
+.intro-sound-toggle,.intro-sound-prompt{height:34px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;border:1px solid var(--border-subtle);border-radius:999px;background:rgba(4,8,19,.78);color:var(--text-low);font:9px var(--font-mono);letter-spacing:.02em;}
+.intro-sound-toggle{width:36px;padding:0;cursor:pointer;transition:color .2s,border-color .2s,background .2s;}
+.intro-sound-toggle:hover,.intro-sound-toggle:focus-visible{outline:none;border-color:var(--cyan);background:var(--cyan-dim);color:var(--text-high);}
+.intro-sound-toggle svg,.intro-sound-prompt svg{width:15px;height:15px;fill:currentColor;flex:none;}
+.intro-sound-prompt{color:#dce8ff;border-color:rgba(126,164,240,.3);white-space:nowrap;opacity:0;visibility:hidden;transform:translateY(3px);pointer-events:none;transition:opacity .2s ease,transform .2s ease,visibility .2s;}
+.intro-sound-prompt.is-audio-prompt-visible{opacity:1;visibility:visible;transform:none;}
+/* #INTRO-ORDER › Keep the lightning scene completely absent until the code-act handoff. */
+.cinematic-intro:not(.intro-lightning-active) .intro-act-one{visibility:hidden;opacity:0;pointer-events:none;}
+@media(max-width:420px){.intro-controls{gap:5px}.intro-sound-prompt{font-size:8px;padding-inline:8px}.intro-controls .intro-skip{padding-inline:9px}}
+/* /#INTRO-AUDIO */
+
+
+/* #INTRO-FRAME / masked electric border and static-shadow glow. */
+.cinematic-intro { box-sizing: border-box; overflow: hidden; }
+.intro-frame {
+  position: absolute;
+  inset: clamp(8px,1.6vw,18px);
+  z-index: 5;
+  box-sizing: border-box;
+  pointer-events: none;
+  border: 2px solid #2F6BFF;
+  border-radius: clamp(20px,3vw,32px);
+  overflow: hidden;
+  padding: 0;
+  opacity: 0;
+  transform: scale(1.03);
+}
+.intro-frame .if-spin { display: none; }
+.intro-frame-glow {
+  position: absolute;
+  inset: clamp(8px,1.6vw,18px);
+  z-index: 4;
+  pointer-events: none;
+  border-radius: clamp(20px,3vw,32px);
+  box-shadow: 0 0 0 1px rgba(92,168,255,.22), 0 0 36px rgba(47,107,255,.38), inset 0 0 70px rgba(47,107,255,.14);
+  opacity: 0;
+  transform: scale(1.03);
+  transition: opacity .25s ease-out;
+}
+.intro-frame-glow.is-active {
+  opacity: .55;
+  animation: if-pulse 3.2s ease-in-out infinite alternate;
+}
+.intro-frame-glow.hit { opacity: 1 !important; animation: none !important; }
+@keyframes if-pulse { to { opacity: .9; } }
+@keyframes if-rot { to { transform: rotate(360deg); } }
+
+/* #INTRO-FRAME / enable the rotating gradient only when a composite mask is supported. */
+@supports ((-webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)) and (-webkit-mask-composite: xor)) or ((mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0)) and (mask-composite: exclude)) {
+  .intro-frame {
+    border: 0;
+    padding: 2.5px;
+    -webkit-mask: linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  }
+  .intro-frame .if-spin {
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 200vmax;
+    height: 200vmax;
+    margin: -100vmax 0 0 -100vmax;
+    background: conic-gradient(from 0deg, transparent 0 28%, #1D4ED8 42%, #2F6BFF 54%, #7CC4FF 64%, #fff 68%, transparent 70% 80%, #2F6BFF 88%, #7CC4FF 94%, transparent 100%);
+    animation: if-rot 4.2s linear infinite;
+    will-change: transform;
+  }
+}
+
+/* #INTRO-FRAME / preserve safe content padding and keep controls inside the frame. */
+.intro-act-one-content { padding: clamp(20px,3vw,36px); }
+.intro-layout { padding: clamp(20px,3vw,36px); }
+.intro-controls { bottom: calc(clamp(8px,1.6vw,18px) + 14px + env(safe-area-inset-bottom)); }
+.intro-flash { z-index: 6; }
+.intro-frame.is-paused .if-spin { animation-play-state: paused; }
+.cinematic-intro:not(.intro-ready) .intro-frame .if-spin,
+.cinematic-intro:not(.intro-ready) .intro-frame-glow { animation-play-state: paused; }
+
+/* #INTRO-FRAME / compact mobile frame and glow. */
+@media (max-width: 768px) {
+  .intro-frame { inset: 8px; border-radius: 22px; padding: 0; }
+  .intro-frame-glow {
+    inset: 8px;
+    border-radius: 22px;
+    box-shadow: 0 0 0 1px rgba(92,168,255,.22), 0 0 24px rgba(47,107,255,.38), inset 0 0 44px rgba(47,107,255,.12);
+  }
+  @supports ((-webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)) and (-webkit-mask-composite: xor)) or ((mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0)) and (mask-composite: exclude)) {
+    .intro-frame { padding: 2px; }
+    .intro-frame .if-spin { animation-duration: 5s; }
+  }
+}
+
+/* #INTRO-FRAME / reduced motion uses a fixed-angle static ring and no flare. */
+@media (prefers-reduced-motion: reduce) {
+  .intro-frame { opacity: 1; transform: none; transition: opacity .18s ease-out; }
+  .intro-frame .if-spin { animation: none !important; transform: rotate(0deg); }
+  .intro-frame-glow { opacity: .55; transform: none; transition: opacity .18s ease-out; animation: none !important; }
+  .intro-frame-glow.is-active { opacity: .55; animation: none !important; }
+  .intro-frame-glow.hit { opacity: .55 !important; animation: none !important; }
+}

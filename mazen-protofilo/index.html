@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<!-- ============ TABLE OF CONTENTS | فهرس الملف ============
+   #INTRO                    › المقدمة السينمائية | Cinematic introduction
+   #INTRO-ACT-ONE            › مشهد الترحيب الأول | First welcome act
+   #INTRO-ACT-TWO            › مشهد محرر بايثون | Python editor act
+   #INTRO-EDITOR             › محرر البرنامج | Intro code editor
+   #SKIP-LINK                › إمكانية تجاوز المحتوى | Skip-content accessibility link
+   #SCROLL-PROGRESS          › مؤشر تقدم القراءة | Reading progress
+   #SITE-BG                 › خلفية التدرج والنجوم | Mesh gradient and stars
+   #NAVBAR                   › الهيدر والتنقل | Header and navigation; styles: styles.css #NAVBAR, logic: header.js #NAVBAR.
+   #THEME-TOGGLE             › زر تبديل المظهر | Theme toggle
+   #LANG-TOGGLE              › زر تبديل اللغة | Language toggle
+   #SHARE                    › مشاركة الرابط | Share link
+   #MOBILE-MENU              › قائمة الهاتف | Mobile menu
+   #HERO                     › قسم الواجهة الرئيسية | Hero section
+   #HERO-TECH                › شارات التقنيات | Technology badges
+   #HERO-PHOTO               › الصورة والبطاقات الهندسية | Profile visual
+   #ABOUT                    › النبذة الهندسية | Engineering biography
+   #ABOUT-PILLARS            › ركائز الهندسة | Engineering pillars
+   #ABOUT-IDE                › محرر التطوير التفاعلي | Interactive developer IDE
+   #SKILLS                   › المهارات التقنية | Technical skills
+   #PROJECTS                 › المشاريع | Projects
+   #PROJECT-FILTERS          › مرشحات المشاريع | Project filters
+   #PROJECT-CARDS            › بطاقات المشاريع | Project cards
+   #CONTACT                  › التواصل | Contact
+   #CONTACT-CARDS            › بطاقات التواصل | Contact cards
+   #CONTACT-FORM             › نموذج التواصل | Contact form
+   #FOOTER                   › التذييل | Footer
+   #BACKTOTOP                › زر الرجوع للأعلى | Back to top
+   ======================================================== -->
+
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <!-- #I18N-FIX / Apply the saved direction before styles and first paint. -->
+    <script>
+      (() => {
+        document.documentElement.classList.add('js');
+        document.documentElement.classList.toggle('tech-mobile', !!window.matchMedia?.('(max-width: 768px)').matches);
+        try {
+          const savedLang = localStorage.getItem('mazen_lang');
+          const lang = savedLang === 'en' || savedLang === 'ar' ? savedLang : 'ar';
+          document.documentElement.lang = lang;
+          document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        } catch (_) {
+          document.documentElement.lang = 'ar';
+          document.documentElement.dir = 'rtl';
+        }
+      })();
+    </script>
+    <title>Mazen Portfolio</title>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://unpkg.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Readex+Pro:wght@600&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%2300f5d4' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='10 8 4 16 10 24'/><polyline points='22 8 28 16 22 24'/><line x1='18' y1='4' x2='14' y2='28'/></svg>">
+    <link rel="stylesheet" href="styles.css">
+    <!-- #PERF / visibility pause rules; no visual changes while content is on screen. -->
+    <link rel="stylesheet" href="perf.css">
+    <link rel="stylesheet" href="animations.css">
+    <link rel="stylesheet" href="intro.css">
+    <link rel="stylesheet" href="skills-showcase.css">
+    <!-- #SITE-REDESIGN › Post-intro portfolio visual system -->
+    <link rel="stylesheet" href="redesign.css">
+    <!-- #HERO-TYPED — Scoped translucent animated frame for the existing line. -->
+    <link rel="stylesheet" href="hero-typed.css">
+    <!-- #PROJECTS-SHOWCASE -->
+    <link rel="stylesheet" href="projects-showcase.css">
+    <link rel="stylesheet" href="skills-line.css">
+    <link rel="stylesheet" href="bio-entrance.css">
+    <link rel="stylesheet" href="contact-motion.css">
+    <link rel="stylesheet" href="status-modal.css">
+</head>
+<body>
+    <!-- #SITE-BG › Fixed mesh-gradient and animated stars background -->
+    <div class="site-bg" aria-hidden="true"><div class="mesh"></div><canvas class="stars"></canvas></div>
+
+    <!-- #INTRO › المقدمة السينمائية | Cinematic introduction -->
+    <div class="cinematic-intro" id="cinematicIntro" dir="ltr" role="dialog" aria-modal="true" aria-label="Portfolio introduction" tabindex="-1">
+        <!-- #INTRO-ACT-ONE › مشهد الترحيب الأول | First welcome act -->
+        <section class="intro-act-one" id="introActOne" aria-label="Welcome">
+            <canvas class="intro-stars-canvas" id="introStarsCanvas" aria-hidden="true"></canvas>
+            <canvas class="intro-lightning-canvas" id="introCanvas" aria-hidden="true"></canvas>
+            <div class="intro-cosmic-glow" aria-hidden="true"></div>
+            <div class="intro-flash" id="introFlash" aria-hidden="true"></div>
+            <div class="intro-act-one-content" id="introActOneContent">
+                <p class="intro-overline"><span class="intro-overline-mark" aria-hidden="true"></span>MAZEN AHMED BAKR BADR</p>
+                <h1 class="intro-title" dir="ltr">
+                    <span class="line line-1">Welcome To My</span>
+                    <span class="line line-2">Portfolio Website</span>
+                </h1>
+                <div class="intro-loading-row"><span>Loading</span><span class="intro-ellipsis" aria-hidden="true">...</span><strong id="introPercent">00%</strong></div>
+                <div class="intro-loading-track" role="progressbar" aria-label="Page loading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="introProgressFill"></span></div>
+            </div>
+        <!-- /#INTRO-ACT-ONE -->
+        </section>
+        <!-- #INTRO-ACT-TWO › مشهد محرر بايثون | Python editor act -->
+        <section class="intro-act-two" id="introActTwo" dir="ltr" aria-label="Python code welcome" aria-hidden="true">
+            <div class="intro-layout">
+                <figure class="intro-profile">
+                    <div class="intro-photo-orbit"><div class="intro-photo-frame"><img class="intro-photo" src="uploads/mazen.jpg" alt="Mazen Ahmed Bakr Badr" width="400" height="400" fetchpriority="high" decoding="async"></div><svg class="intro-scan-ring" viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="104"/><circle cx="110" cy="110" r="96"/></svg></div>
+                    <figcaption>developer.jpg&nbsp; · &nbsp;verified</figcaption>
+                </figure>
+                <!-- #INTRO-EDITOR › محرر البرنامج | Intro code editor -->
+                    <section class="intro-editor" aria-label="Python welcome program">
+                    <header class="intro-titlebar"><span class="intro-window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="intro-file-tab">welcome.py</span><span class="intro-editor-status">PYTHON 3</span></header>
+                    <div class="intro-code-scroll"><div class="intro-code-layout"><pre class="intro-line-numbers" id="introLineNumbers" aria-hidden="true">1</pre><pre class="intro-code" id="introCode" aria-label="Typing Python program"><code id="introCodeText"></code><i class="intro-caret" aria-hidden="true"></i></pre></div></div>
+                    <div class="intro-editor-footer"><span>UTF-8&nbsp; · &nbsp;Python</span><button class="intro-run" id="introRun" type="button" aria-label="Run welcome.py" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13L19 12 8 5.5Z"/></svg><span>Run</span></button></div>
+                    <div class="intro-terminal" id="introTerminal" aria-label="Program output" aria-live="polite"><div class="intro-terminal-head"><span>TERMINAL</span><span aria-hidden="true">⌄</span></div><div class="intro-terminal-output" id="introOutput"><div class="intro-command">$ python welcome.py</div></div></div>
+                </section>
+            </div>
+            <svg class="intro-fake-cursor" id="introFakeCursor" viewBox="0 0 28 34" aria-hidden="true"><path d="M2 1.5 25 22l-10.2.8-4.6 9.3L2 1.5Z" fill="var(--text-high)" stroke="var(--bg-base)" stroke-width="1.5"/></svg>
+        <!-- /#INTRO-ACT-TWO -->
+        </section>
+        <div class="intro-crack-half intro-crack-left" aria-hidden="true"></div><div class="intro-crack-half intro-crack-right" aria-hidden="true"></div>
+        <!-- #INTRO-FRAME / inert until the intro is shown in this session -->
+        <template id="introFrameTemplate">
+            <div class="intro-frame" aria-hidden="true"><i class="if-spin"></i></div>
+            <div class="intro-frame-glow" aria-hidden="true"></div>
+        </template>
+                <!-- #INTRO-AUDIO › التحكم بالصوت | Intro sound controls -->
+        <div class="intro-controls" dir="ltr">
+            <button class="intro-sound-toggle" id="introSoundToggle" type="button" aria-pressed="true" aria-label="Mute intro sound">
+                <svg class="sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4.03v8.05A4.5 4.5 0 0 0 16.5 12zm-2.5-9.2v2.06a8 8 0 0 1 0 14.28v2.06a10 10 0 0 0 0-18.4z"/></svg>
+                <svg class="sound-off is-hidden" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm12.6 3 2.7 2.7-1.4 1.4-2.7-2.7-2.7 2.7-1.4-1.4 2.7-2.7-2.7-2.7 1.4-1.4 2.7 2.7 2.7-2.7 1.4 1.4-2.7 2.7z"/></svg>
+            </button>
+            <span class="intro-sound-prompt" id="introSoundPrompt" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4.03v8.05A4.5 4.5 0 0 0 16.5 12z"/></svg>Tap for sound</span>
+            <button class="intro-skip" id="introSkip" type="button">Skip intro <span aria-hidden="true">↗</span></button>
+        </div>
+    </div>
+    <!-- #SKIP-LINK › إمكانية تجاوز المحتوى | Skip-content accessibility link -->
+    <a class="skip-link" href="#main-content" data-ar="تخطي إلى المحتوى" data-en="Skip to content">تخطي إلى المحتوى</a>
+
+    <!-- #SCROLL-PROGRESS › مؤشر تقدم القراءة | Reading progress -->
+    <!-- Top Reading Progress Indicator -->
+    <div class="progress-bar-container" aria-hidden="true">
+        <div class="progress-bar-fill" id="scrollProgressBar"></div>
+    </div>
+<!-- #NAVBAR › الهيدر والتنقل | Header and navigation; styles: styles.css #NAVBAR, logic: header.js #NAVBAR. -->
+    <!-- Navigation Bar -->
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="nav-brand" aria-label="Mazen Portfolio">
+                <span class="brand-bracket" aria-hidden="true">&lt;</span>
+                <span class="brand-name">Mazen</span>
+                <span class="brand-slash" aria-hidden="true">/</span>
+                <span class="brand-bracket" aria-hidden="true">&gt;</span>
+                <span class="brand-role">Software Engineer</span>
+            </a>
+
+            <nav class="nav-links-wrapper" id="mobile-menu" aria-label="التنقل الرئيسي">
+                <ul class="nav-menu" id="navMenu">
+                    <!-- #HEADER-LINE / Indicator remains hidden until header.js measures the active link. -->
+                    <li class="nav-indicator" id="navIndicator" aria-hidden="true"></li>
+                    <li><a href="#home" class="nav-link active" aria-current="page" data-ar="الرئيسية" data-en="Home">الرئيسية</a></li>
+                    <li><a href="#about" class="nav-link" data-ar="نبذة هندسية" data-en="Engineering Bio">نبذة هندسية</a></li>
+                    <li><a href="#skills" class="nav-link" data-ar="الخبرات التقنية" data-en="Tech Stack">الخبرات التقنية</a></li>
+                    <li><a href="#projects" class="nav-link" data-ar="سجل المشاريع" data-en="Projects">سجل المشاريع</a></li>
+                    <li><a href="#contact" class="nav-link" data-ar="تواصل معي" data-en="Contact">تواصل معي</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <!-- #LANG-TOGGLE › زر تبديل اللغة | Language toggle -->
+                <button class="action-btn lang-toggle" id="langToggle" type="button" aria-label="Switch Language" title="Language">
+                    <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                    <span class="lang-text" id="langText">EN</span>
+                </button>
+                <!-- #THEME-TOGGLE › زر تبديل المظهر | Theme toggle -->
+                <button class="action-btn theme-toggle" id="themeToggle" type="button" aria-label="تبديل المظهر" title="Toggle Theme">
+                    <svg class="svg-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    <svg class="svg-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                </button>
+                <!-- #SHARE › مشاركة الرابط | Share link -->
+                <button class="action-btn share-btn" id="shareBtn" type="button" aria-label="مشاركة الرابط" title="Share">
+                    <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+                    <span class="share-text" data-ar="مشاركة" data-en="Share">مشاركة</span>
+                </button>
+                <!-- #HEADER-MOBILE / hamburger control -->
+                <button class="menu-btn" id="mobileToggle" type="button" aria-label="القائمة" aria-controls="mobile-menu" aria-expanded="false">
+                    <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+                </button>
+            </div>
+        </div>
+        <!-- /#NAVBAR -->
+    </header>
+
+    <main id="main-content">
+        <!-- #HERO › قسم الواجهة الرئيسية | Hero section -->
+        <!-- Hero Section -->
+        <section id="home" class="hero-section">
+            <div class="container hero-container">
+                <div class="hero-text-col" data-reveal="fade-up">
+                    <div class="status-indicator-badge">
+                        <span class="radar-dot"></span>
+                        <span class="status-text" data-ar="متاح للمشاريع والتعاقدات البرمجية" data-en="Available for software architecture & engineering">متاح للمشاريع والتعاقدات البرمجية</span>
+                    </div>
+
+                    <h1 class="hero-title">
+                        <!-- #HERO-LAYOUT -->
+                        <span class="greeting" data-i18n="hero.title" data-split="hero.title" data-ar="مهندس برمجيات ومطور ويب" data-en="Software Engineer & Web Developer">مهندس برمجيات ومطور ويب</span>
+                        <span class="author-name" data-i18n="hero.name" data-split="hero.name" data-ar="مازن أحمد بكر بدر" data-en="Mazen Ahmed Bakr Badr">مازن أحمد بكر بدر</span>
+                    </h1>
+
+                    <!-- #HERO-TYPED — Tiny portrait replaces the old dollar prompt; full text stays visible without JS. -->
+                    <div class="terminal-command-bar" id="heroTerminal">
+                        <!-- #HERO-TYPED-FIX / visible word spans provide the no-JS fallback; JS only animates opacity. -->
+                        <img class="terminal-avatar" src="uploads/mazen.jpg" alt="" aria-hidden="true" width="24" height="24" decoding="async">
+                        <!-- #HERO-TYPED-STABLE / Real word spaces and one off-flow, aria-hidden measuring line. -->
+                        <span class="typing-text" id="typingText" data-phrase-key="hero.typed" aria-live="off" aria-hidden="true"
+                              data-ar="بناء أنظمة ويب متكاملة، عالية الأداء، وخوارزميات محكمة"
+                              data-en="Building scalable, high-performance web systems &amp; clean architecture"><span class="typed-word w">بناء</span> <span class="typed-word w">أنظمة</span> <span class="typed-word w">ويب</span> <span class="typed-word w">متكاملة،</span> <span class="typed-word w">عالية</span> <span class="typed-word w">الأداء،</span> <span class="typed-word w">وخوارزميات</span> <span class="typed-word w">محكمة</span><i class="terminal-caret" aria-hidden="true"></i><span class="typed-measurer" id="typingTextMeasurer" aria-hidden="true"></span></span>
+                        <span class="sr-only" id="typingTextAccessible" data-ar="بناء أنظمة ويب متكاملة، عالية الأداء، وخوارزميات محكمة" data-en="Building scalable, high-performance web systems &amp; clean architecture">بناء أنظمة ويب متكاملة، عالية الأداء، وخوارزميات محكمة</span>
+                        <span class="terminal-shine" aria-hidden="true"></span>
+                    </div>
+
+                    <p class="hero-description" data-ar="متخصص في هندسة الواجهات التفاعلية الحديثة، تصميم البنى الخلفية القوية، وتحسين الأداء الحسابي لتطبيقات الويب المؤسسية والمشاريع المخصصة." data-en="Specializing in engineering modern interactive frontends, robust backend architecture, and optimized runtime performance for web platforms and enterprise software.">
+                        متخصص في هندسة الواجهات التفاعلية الحديثة، تصميم البنى الخلفية القوية، وتحسين الأداء الحسابي لتطبيقات الويب المؤسسية والمشاريع المخصصة.
+                    </p>
+
+                    <!-- #HERO-TECH › شارات التقنيات | Technology badges -->
+                    <!-- Official Tech Stack Badges -->
+                    <div class="hero-tech-badges">
+                        <div class="tech-badge" title="HTML5 Semantic Architecture">
+                            <svg class="badge-svg" viewBox="0 0 24 24" fill="#E34F26"><path d="M1.5 0h21l-1.91 21.48L12 24l-8.59-2.52L1.5 0zm16.5 6.75H6.9l.23 2.62h10.63l-.7 7.88L12 18.63l-5.06-1.38-.34-3.88h2.62l.17 1.88 2.61.71 2.61-.71.27-3.13H6.46L5.8 4.13h12.57l-.37 2.62z"/></svg>
+                            <span>HTML5</span>
+                        </div>
+                        <div class="tech-badge" title="Modern CSS3 & Animations">
+                            <svg class="badge-svg" viewBox="0 0 24 24" fill="#1572B6"><path d="M1.5 0h21l-1.91 21.48L12 24l-8.59-2.52L1.5 0zm16.48 6.75l-.23-2.62H5.72l.7 7.87h8.86l-.28 3.14-2.99.81-3-0.81-.19-2.14H6.25l.38 4.28 5.37 1.49 5.38-1.49.74-8.29H8.79l-.23-2.62h9.42z"/></svg>
+                            <span>CSS3</span>
+                        </div>
+                        <div class="tech-badge" title="JavaScript ES6+ Engine">
+                            <svg class="badge-svg" viewBox="0 0 24 24" fill="#F7DF1E"><path d="M0 0h24v24H0V0zm22.03 16.68c-.14-.88-.7-1.63-2.27-2.27l-.76-.32c-.56-.24-.76-.49-.76-.84 0-.44.35-.74.93-.74.57 0 .88.25 1.13.7l1.72-1.09c-.58-.97-1.47-1.48-2.85-1.48-1.78 0-3 1.05-3 2.72 0 1.25.75 2.05 2.07 2.58l.77.31c.67.28.87.56.87.96 0 .49-.43.83-1.12.83-.88 0-1.34-.49-1.62-1.16l-1.77 1.03c.52 1.19 1.54 1.88 3.39 1.88 2.11 0 3.31-1.12 3.31-2.92v-.03h-.05zm-8.81.42c0 1.2-.72 1.83-1.97 1.83-.69 0-1.19-.23-1.57-.65l-1.58 1.11c.78 1.03 1.89 1.51 3.2 1.51 2.55 0 4.09-1.35 4.09-3.79V11.8h-2.17v5.3z"/></svg>
+                            <span>JavaScript</span>
+                        </div>
+                        <div class="tech-badge" title="Python Data & Automation">
+                            <svg class="badge-svg" viewBox="0 0 24 24" fill="#3776AB"><path d="M11.91 0c-3.18 0-5.46.33-5.46 3.16v2.33h5.54v.78H4.27C1.4 6.27 0 8.01 0 11.23c0 3.13 1.57 4.96 4.35 4.96h1.86v-2.45c0-2.8 2.37-2.8 2.8-2.8h5.36c2.44 0 2.44-2.25 2.44-2.52V3.16C16.81.33 14.54 0 11.91 0zm-2.84 1.63c.53 0 .96.43.96.96s-.43.96-.96.96-.96-.43-.96-.96.43-.96.96-.96zm2.93 22.37c3.18 0 5.46-.33 5.46-3.16v-2.33h-5.54v-.78h7.72c2.87 0 4.27-1.74 4.27-4.96 0-3.13-1.57-4.96-4.35-4.96h-1.86v2.45c0 2.8-2.37 2.8-2.8 2.8H9.45c-2.44 0-2.44 2.25-2.44 2.52v5.26c0 2.83 2.27 3.16 4.9 3.16zm2.84-1.63c-.53 0-.96-.43-.96-.96s.43-.96.96-.96.96.43.96.96-.43.96-.96.96z"/></svg>
+                            <span>Python</span>
+                        </div>
+                        <div class="tech-badge" title="PHP Backend Architecture">
+                            <svg class="badge-svg" viewBox="0 0 24 24" fill="#777BB4"><path d="M12.02 0C5.38 0 0 4.03 0 9s5.38 9 12.02 9c6.64 0 12.02-4.03 12.02-9s-5.38-9-12.02-9zm-6.2 13.5H3.66l1.32-6.55h3.04c1.55 0 2.39.75 2.15 1.94-.31 1.54-1.64 4.61-4.35 4.61zm7.42 0h-2.16l1.32-6.55h2.16l-.37 1.83c.72-1.28 1.82-1.95 2.87-1.95.83 0 1.25.4 1.05 1.39l-1.07 5.28h-2.16l.94-4.66c.07-.36-.08-.55-.42-.55-.57 0-1.23.63-1.56 2.26l-.6 2.95zm6.81-4.61c-.31 1.54-1.64 4.61-4.35 4.61h-2.16l1.32-6.55h3.04c1.55 0 2.39.75 2.15 1.94z"/></svg>
+                            <span>PHP</span>
+                        </div>
+                        <div class="tech-badge" title="Cloud & Vercel Edge Deployment">
+                            <svg class="badge-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M24 22.525H0l12-21.05 12 21.05z"/></svg>
+                            <span>Vercel</span>
+                        </div>
+                    </div>
+
+                    <div class="hero-cta-group">
+                        <a href="#projects" class="btn btn-primary">
+                            <span data-ar="استعراض سجل الأعمال" data-en="View Project Catalog">استعراض سجل الأعمال</span>
+                            <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                        </a>
+                        <a href="#contact" class="btn btn-secondary">
+                            <span data-ar="بدء محادثة مباشرة" data-en="Initiate Communication">بدء محادثة مباشرة</span>
+                            <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- #HERO-PHOTO › الصورة والبطاقات الهندسية | Profile visual -->
+                <!-- Engineering Profile Visual -->
+                <div class="hero-visual-col" data-reveal="fade-in">
+                    <!-- #HERO-PHOTO -->
+                    <div class="engineering-avatar-card" id="avatarCard">
+                        <div class="avatar-glow" aria-hidden="true"></div>
+                        <div class="avatar-backplate" aria-hidden="true"></div>
+                        <div class="avatar-ring-frame">
+                            <div class="avatar-photo-surface">
+                                <img src="uploads/mazen.jpg" alt="Mazen Ahmed Bakr Badr" class="avatar-image hero-photo-image" width="400" height="400" loading="eager" fetchpriority="high" decoding="async">
+                            </div>
+                        </div>
+                        <svg class="avatar-dashed-ring" viewBox="0 0 480 480" aria-hidden="true"><circle cx="240" cy="240" r="230"/></svg>
+                        <div class="avatar-orbit" aria-hidden="true">
+                            <span class="orbit-icon orbit-html"><span class="orbit-icon-inner"><svg viewBox="0 0 24 24" fill="#E34F26"><path d="M1.5 0h21l-1.91 21.48L12 24l-8.59-2.52L1.5 0zm16.5 6.75H6.9l.23 2.62h10.63l-.7 7.88L12 18.63l-5.06-1.38-.34-3.88h2.62l.17 1.88 2.61.71 2.61-.71.27-3.13H6.46L5.8 4.13h12.57l-.37 2.62z"/></svg></span></span>
+                            <span class="orbit-icon orbit-css"><span class="orbit-icon-inner"><svg viewBox="0 0 24 24" fill="#1572B6"><path d="M1.5 0h21l-1.91 21.48L12 24l-8.59-2.52L1.5 0zm16.48 6.75l-.23-2.62H5.72l.7 7.87h8.86l-.28 3.14-2.99.81-3-0.81-.19-2.14H6.25l.38 4.28 5.37 1.49 5.38-1.49.74-8.29H8.79l-.23-2.62h9.42z"/></svg></span></span>
+                            <span class="orbit-icon orbit-js"><span class="orbit-icon-inner"><svg viewBox="0 0 24 24" fill="#F7DF1E"><path d="M0 0h24v24H0V0zm22.03 16.68c-.14-.88-.7-1.63-2.27-2.27l-.76-.32c-.56-.24-.76-.49-.76-.84 0-.44.35-.74.93-.74.57 0 .88.25 1.13.7l1.72-1.09c-.58-.97-1.47-1.48-2.85-1.48-1.78 0-3 1.05-3 2.72 0 1.25.75 2.05 2.07 2.58l.77.31c.67.28.87.56.87.96 0 .49-.43.83-1.12.83-.88 0-1.34-.49-1.62-1.16l-1.77 1.03c.52 1.19 1.54 1.88 3.39 1.88 2.11 0 3.31-1.12 3.31-2.92v-.03h-.05zm-8.81.42c0 1.2-.72 1.83-1.97 1.83-.69 0-1.19-.23-1.57-.65l-1.58 1.11c.78 1.03 1.89 1.51 3.2 1.51 2.55 0 4.09-1.35 4.09-3.79V11.8h-2.17v5.3z"/></svg></span></span>
+                            <span class="orbit-icon orbit-python"><span class="orbit-icon-inner"><svg viewBox="0 0 24 24" fill="#3776AB"><path d="M11.91 0c-3.18 0-5.46.33-5.46 3.16v2.33h5.54v.78H4.27C1.4 6.27 0 8.01 0 11.23c0 3.13 1.57 4.96 4.35 4.96h1.86v-2.45c0-2.8 2.37-2.8 2.8-2.8h5.36c2.44 0 2.44-2.25 2.44-2.52V3.16C16.81.33 14.54 0 11.91 0zm-2.84 1.63c.53 0 .96.43.96.96s-.43.96-.96.96-.96-.43-.96-.96.43-.96.96-.96zm2.93 22.37c3.18 0 5.46-.33 5.46-3.16v-2.33h-5.54v-.78h7.72c2.87 0 4.27-1.74 4.27-4.96 0-3.13-1.57-4.96-4.35-4.96h-1.86v2.45c0 2.8-2.37 2.8-2.8 2.8H9.45c-2.44 0-2.44 2.25-2.44 2.52v5.26c0 2.83 2.27 3.16 4.9 3.16zm2.84-1.63c-.53 0-.96-.43-.96-.96s.43-.96.96-.96.96.43.96.96-.43.96-.96.96z"/></svg></span></span>
+                        </div>
+                        <div class="avatar-sparkles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                        <div class="telemetry-pill pill-top">
+                            <svg class="telemetry-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                            <div class="telemetry-info"><span class="telemetry-val">100% Clean Code</span><span class="telemetry-lbl" data-ar="معايير معمارية قياسية" data-en="Standard Architecture">معايير معمارية قياسية</span></div>
+                        </div>
+                        <div class="telemetry-pill pill-bottom">
+                            <svg class="telemetry-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                            <div class="telemetry-info"><span class="telemetry-val">Full-Stack Stack</span><span class="telemetry-lbl" data-ar="أنظمة متصلة وموثوقة" data-en="Connected & Reliable">أنظمة متصلة وموثوقة</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="#about" class="scroll-down-action" aria-label="التمرير للأسفل">
+                <span class="scroll-track">
+                    <span class="scroll-pip"></span>
+                </span>
+                <span class="scroll-caption" data-ar="استعراض التفاصيل" data-en="Explore Architecture">استعراض التفاصيل</span>
+            </a>
+        <!-- /#HERO -->
+        </section>
+
+        <!-- #ABOUT › النبذة الهندسية | Engineering biography -->
+        <!-- About / Engineering Architecture Section -->
+        <section id="about" class="section about-section">
+            <div class="container">
+                <div class="section-header" data-reveal="fade-up">
+                    <div class="section-tag-wrap">
+                        <svg class="section-tag-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                        <span class="section-subtitle" data-ar="الرؤية الهندسية" data-en="Engineering Philosophy">الرؤية الهندسية</span>
+                    </div>
+                    <h2 class="section-title" data-ar="منهجية التطوير والبناء البرمجي" data-en="Software Architecture & Engineering Approach">منهجية التطوير والبناء البرمجي</h2>
+                    <div class="title-bar"></div>
+                </div>
+
+                <div class="about-grid">
+                    <div class="about-text-card" data-reveal="fade-right">
+                        <div class="card-header-bar">
+                            <span class="dot dot-red"></span>
+                            <span class="dot dot-yellow"></span>
+                            <span class="dot dot-green"></span>
+                            <span class="header-title-text">engineer_profile.md</span>
+                        </div>
+                        <h3 class="about-card-title" data-ar="هندسة برمجية دقيقة وحلول ويب قابلة للتوسع" data-en="Precision Software Engineering & Scalable Web Solutions">
+                            هندسة برمجية دقيقة وحلول ويب قابلة للتوسع
+                        </h3>
+                        <p class="about-p" data-ar="أنا مهندس ومطور برمجيات أركز على كتابة كود معياري عالي الجودة، قابل للصيانة والفحص، ومصمم لتلبية متطلبات الأداء العالي وتجربة المستخدم السلسة عبر كافة المنصات." data-en="I am a software engineer focused on writing clean, modular, and maintainable code designed for maximum performance, responsive usability, and enterprise-grade reliability across platforms.">
+                            أنا مهندس ومطور برمجيات أركز على كتابة كود معياري عالي الجودة، قابل للصيانة والفحص، ومصمم لتلبية متطلبات الأداء العالي وتجربة المستخدم السلسة عبر كافة المنصات.
+                        </p>
+                        <p class="about-p" data-ar="أنتهج مبادئ الهندسة البرمجية النظيفة (Clean Architecture) وفصل المسؤوليات، مع التركيز على تسريع زمن الاستجابة، تقليل زمن التحميل الأولي، وحماية البيانات." data-en="I implement clean architecture principles and separation of concerns, prioritizing minimal time-to-interactive, optimized payload transfer, and robust data integrity.">
+                            أنتهج مبادئ الهندسة البرمجية النظيفة (Clean Architecture) وفصل المسؤوليات، مع التركيز على تسريع زمن الاستجابة، تقليل زمن التحميل الأولي، وحماية البيانات.
+                        </p>
+
+                        <!-- #ABOUT-PILLARS › ركائز الهندسة | Engineering pillars -->
+                <!-- Engineering Pillars -->
+                        <div class="engineering-pillars">
+                            <div class="pillar-item">
+                                <div class="pillar-icon-wrap">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 14 14"></polyline></svg>
+                                </div>
+                                <div class="pillar-content">
+                                    <h4 data-ar="تحسين الأداء الحسابي" data-en="Runtime & Algorithmic Optimization">تحسين الأداء الحسابي</h4>
+                                    <p data-ar="هياكل بيانات مدروسة وتجنب العمليات الحسابية الزائدة على الخادم والعميل" data-en="Optimized data structures and minimal runtime computational overhead">هياكل بيانات مدروسة وتجنب العمليات الحسابية الزائدة على الخادم والعميل</p>
+                                </div>
+                            </div>
+                            <div class="pillar-item">
+                                <div class="pillar-icon-wrap">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                                </div>
+                                <div class="pillar-content">
+                                    <h4 data-ar="واجهات ثنائية الاتجاه (RTL/LTR)" data-en="Bidirectional Native UI Architecture">واجهات ثنائية الاتجاه (RTL/LTR)</h4>
+                                    <p data-ar="تطوير واجهات مرنة تستجيب بشكل أصيل للغات العربية والإنجليزية مع معايير الوصول a11y" data-en="Seamless native Arabic RTL and English LTR layouts complying with international accessibility standards">تطوير واجهات مرنة تستجيب بشكل أصيل للغات العربية والإنجليزية مع معايير الوصول a11y</p>
+                                </div>
+                            </div>
+                            <div class="pillar-item">
+                                <div class="pillar-icon-wrap">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                                </div>
+                                <div class="pillar-content">
+                                    <h4 data-ar="المتانة والأمان البرمجي" data-en="Application Security & Data Integrity">المتانة والأمان البرمجي</h4>
+                                    <p data-ar="التحقق الدقيق من المدخلات، تأمين الـ Endpoints، وحماية الأنظمة من الثغرات" data-en="Input validation, endpoint sanitization, and defensive programming standards">التحقق الدقيق من المدخلات، تأمين الـ Endpoints، وحماية الأنظمة من الثغرات</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- #ABOUT-IDE › محرر التطوير التفاعلي | Interactive developer IDE -->
+                <!-- Interactive Developer IDE / Console Card -->
+                    <div class="about-visual-col" data-reveal="fade-left">
+                        <div class="ide-terminal-card" id="ideTerminal">
+                            <div class="ide-top-bar">
+                                <div class="ide-dots">
+                                    <span class="ide-dot dot-red"></span>
+                                    <span class="ide-dot dot-yellow"></span>
+                                    <span class="ide-dot dot-green"></span>
+                                </div>
+                                <div class="ide-tabs">
+                                    <button class="ide-tab active" data-tab="architecture">
+                                        <svg class="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                                        <span>system.config.ts</span>
+                                    </button>
+                                    <button class="ide-tab" data-tab="metrics">
+                                        <svg class="tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                                        <span>telemetry.json</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- #CODE-PALETTE / Syntax editor uses a fixed dark palette in both page themes. -->
+                            <div class="ide-body" id="ideTabArchitecture">
+                                <pre class="code-block"><code><span class="code-kw">interface</span> <span class="code-type">EngineerStack</span> {
+  <span class="code-prop">developer</span>: <span class="code-str">"Mazen Ahmed Bakr Badr"</span>;
+  <span class="code-prop">coreSkills</span>: [<span class="code-str">"HTML5"</span>, <span class="code-str">"CSS3"</span>, <span class="code-str">"JavaScript"</span>, <span class="code-str">"Python"</span>, <span class="code-str">"PHP"</span>];
+  <span class="code-prop">architecture</span>: <span class="code-str">"Clean MVC / RESTful Microservices"</span>;
+  <span class="code-prop">standards</span>: {
+    <span class="code-prop">responsive</span>: <span class="code-bool">true</span>;
+    <span class="code-prop">zeroBloat</span>: <span class="code-bool">true</span>;
+    <span class="code-prop">runtimeOptimization</span>: <span class="code-str">"60fps"</span>;
+  };
+}
+
+<span class="code-kw">export const</span> <span class="code-fn">executeProject</span> = <span class="code-kw">async</span> (req: <span class="code-type">ProjectRequest</span>) =&gt; {
+  <span class="code-kw">const</span> pipeline = <span class="code-kw">new</span> <span class="code-type">SystemPipeline</span>(req);
+  <span class="code-kw">await</span> pipeline.validate();
+  <span class="code-kw">return</span> pipeline.deploy({ <span class="code-prop">status</span>: <span class="code-str">"production_ready"</span> });
+};</code></pre>
+                            </div>
+
+                            <div class="ide-body is-hidden" id="ideTabMetrics">
+                                <pre class="code-block"><code>{
+  <span class="code-prop">"systemHealth"</span>: <span class="code-str">"100% Optimal"</span>,
+  <span class="code-prop">"avgResponseTime"</span>: <span class="code-str">"&lt; 14ms"</span>,
+  <span class="code-prop">"browserCompatibility"</span>: [<span class="code-str">"Chromium"</span>, <span class="code-str">"Firefox"</span>, <span class="code-str">"WebKit"</span>],
+  <span class="code-prop">"codeCoverage"</span>: <span class="code-str">"A+ Enterprise Grade"</span>,
+  <span class="code-prop">"status"</span>: <span class="code-str">"READY_FOR_DEPLOYMENT"</span>
+}</code></pre>
+                            </div>
+
+                            <div class="ide-status-footer">
+                                <div class="footer-status-left">
+                                    <span class="status-indicator-mini"></span>
+                                    <span>TypeScript Engine • Ready</span>
+                                </div>
+                                <div class="footer-status-right">
+                                    <span>UTF-8</span>
+                                    <span>Spaces: 2</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        <!-- /#ABOUT -->
+        </section>
+
+        <!-- #SKILLS › المهارات التقنية | Technical skills -->
+        <!-- Technical Skills Section -->
+        <!-- #SKILLS-BADGES — Static-first lanyard badges; section title and navbar anchor preserved. -->
+        <section id="skills" class="section skills-section tech-section">
+            <div class="container tech-stage">
+                <!-- #TECH-LINE / Progressive SVG rail; this static curve keeps the no-JS view complete. -->
+                <svg class="skills-line-svg" aria-hidden="true" focusable="false" viewBox="0 0 1000 500" preserveAspectRatio="none">
+                    <defs><linearGradient id="skillsLineGradient" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#19E6C1"/><stop offset="50%" stop-color="#3FA0FF"/><stop offset="100%" stop-color="#9A7CFF"/></linearGradient></defs>
+                    <g class="skills-line-rail-layer">
+                        <path class="skills-line-track" d="M30 250 C80 250 80 218 140 218 S260 282 320 282 S440 218 500 218 S620 282 680 282 S800 250 860 250 S940 250 970 250"/>
+                        <path class="skills-line-glow" d="M30 250 C80 250 80 218 140 218 S260 282 320 282 S440 218 500 218 S620 282 680 282 S800 250 860 250 S940 250 970 250"/>
+                        <path class="skills-line-path" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0" d="M30 250 C80 250 80 218 140 218 S260 282 320 282 S440 218 500 218 S620 282 680 282 S800 250 860 250 S940 250 970 250"/>
+                    </g>
+                    <g class="skills-line-ropes"></g>
+                    <g class="skills-line-nodes">
+                        <circle class="skills-line-node-ring is-lit" cx="140" cy="218" r="10"/><circle class="skills-line-node-pulse node-ring" cx="140" cy="218" r="10"/><circle class="skills-line-node-core is-lit" cx="140" cy="218" r="3"/>
+                        <circle class="skills-line-node-ring is-lit" cx="320" cy="282" r="10"/><circle class="skills-line-node-pulse node-ring" cx="320" cy="282" r="10"/><circle class="skills-line-node-core is-lit" cx="320" cy="282" r="3"/>
+                        <circle class="skills-line-node-ring is-lit" cx="500" cy="218" r="10"/><circle class="skills-line-node-pulse node-ring" cx="500" cy="218" r="10"/><circle class="skills-line-node-core is-lit" cx="500" cy="218" r="3"/>
+                        <circle class="skills-line-node-ring is-lit" cx="680" cy="282" r="10"/><circle class="skills-line-node-pulse node-ring" cx="680" cy="282" r="10"/><circle class="skills-line-node-core is-lit" cx="680" cy="282" r="3"/>
+                        <circle class="skills-line-node-ring is-lit" cx="860" cy="250" r="10"/><circle class="skills-line-node-pulse node-ring" cx="860" cy="250" r="10"/><circle class="skills-line-node-core is-lit" cx="860" cy="250" r="3"/>
+                    </g>
+                    <g class="skills-line-head" style="opacity:0"><circle class="skills-line-head-pulse" cx="970" cy="250" r="15"/><circle class="skills-line-head-outer" cx="970" cy="250" r="15"/><circle class="skills-line-head-halo" cx="970" cy="250" r="10"/><circle class="skills-line-head-dot" cx="970" cy="250" r="6"/></g><g class="skills-line-trail" opacity="0"><circle cx="970" cy="250" r="0" opacity="0"/><circle cx="970" cy="250" r="0" opacity="0"/><circle cx="970" cy="250" r="0" opacity="0"/><circle cx="970" cy="250" r="0" opacity="0"/><circle cx="970" cy="250" r="0" opacity="0"/><circle cx="970" cy="250" r="0" opacity="0"/><circle cx="970" cy="250" r="0" opacity="0"/><circle cx="970" cy="250" r="0" opacity="0"/><circle cx="970" cy="250" r="0" opacity="0"/><circle cx="970" cy="250" r="0" opacity="0"/></g>
+                </svg>
+                <div class="section-header" data-reveal="fade-up">
+                    <div class="section-tag-wrap">
+                        <svg class="section-tag-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                        <span class="section-subtitle" data-ar="الترسانة التقنية" data-en="Technical Competence">الترسانة التقنية</span>
+                    </div>
+                    <h2 class="section-title" data-ar="التقنيات ولغات البرمجة الأساسية" data-en="Core Technologies">التقنيات ولغات البرمجة الأساسية</h2>
+                    <div class="title-bar"></div>
+
+                </div>
+
+                <!-- #SKILLS-BADGES — All five badges and the selected-skill panel are visible without JavaScript. -->
+                <div class="d6" id="skillsGrid" role="group" aria-label="المهارات التقنية">
+                    <div class="lan act" data-i="0" data-value="95" style="--c:#FF6A3D;--dl:0s;--fill:.95" role="button" aria-pressed="true" aria-label="HTML5، 95%، خبير">
+                        <div class="sw"><i class="rp" aria-hidden="true"></i><div class="bdg">
+                            <span class="card-sweep" aria-hidden="true"></span><div class="card-inner">
+                            <div class="hd" aria-hidden="true"><i></i></div>
+                            <b class="bn" dir="ltr">HTML5</b>
+                            <div class="bp"><span class="bp-value" data-value="95">95</span><small>%</small></div>
+                            <div class="lv" aria-hidden="true"><i></i></div>
+                            <span class="rk" data-ar="خبير" data-en="Expert">خبير</span>
+                            </div>
+                        </div></div>
+                        <span class="lan-source lan-title-source" aria-hidden="true" data-ar="هندسة HTML5" data-en="HTML5 Architecture">هندسة HTML5</span>
+                        <span class="lan-source lan-desc-source" aria-hidden="true" data-ar="بناء هياكل صفحات دلالية Semantic، متوافقة مع محركات البحث SEO ومعايير الوصول W3C." data-en="Semantic document structure, SEO best practices, and rigorous W3C web accessibility (WCAG).">بناء هياكل صفحات دلالية Semantic، متوافقة مع محركات البحث SEO ومعايير الوصول W3C.</span>
+                    </div>
+                    <div class="lan" data-i="1" data-value="90" style="--c:#3FA0FF;--dl:-.9s;--fill:.90" role="button" aria-pressed="false" aria-label="CSS3، 90%، متقدم">
+                        <div class="sw"><i class="rp" aria-hidden="true"></i><div class="bdg">
+                            <span class="card-sweep" aria-hidden="true"></span><div class="card-inner">
+                            <div class="hd" aria-hidden="true"><i></i></div>
+                            <b class="bn" dir="ltr">CSS3</b>
+                            <div class="bp"><span class="bp-value" data-value="90">90</span><small>%</small></div>
+                            <div class="lv" aria-hidden="true"><i></i></div>
+                            <span class="rk" data-ar="متقدم" data-en="Advanced">متقدم</span>
+                            </div>
+                        </div></div>
+                        <span class="lan-source lan-title-source" aria-hidden="true" data-ar="CSS3 وأنظمة التخطيط" data-en="CSS3 & Layout Systems">CSS3 وأنظمة التخطيط</span>
+                        <span class="lan-source lan-desc-source" aria-hidden="true" data-ar="تصاميم عصرية متجاوبة بالكامل عبر CSS Grid و Flexbox، وحركات سلسة مسرعة بالعتاد." data-en="Hardware-accelerated animations, CSS Grid & Flexbox architectures, custom variables, and responsive design systems.">تصاميم عصرية متجاوبة بالكامل عبر CSS Grid و Flexbox، وحركات سلسة مسرعة بالعتاد.</span>
+                    </div>
+                    <div class="lan" data-i="2" data-value="85" style="--c:#FFC933;--dl:-1.8s;--fill:.85" role="button" aria-pressed="false" aria-label="JavaScript (ES6+)، 85%، متقدم">
+                        <div class="sw"><i class="rp" aria-hidden="true"></i><div class="bdg">
+                            <span class="card-sweep" aria-hidden="true"></span><div class="card-inner">
+                            <div class="hd" aria-hidden="true"><i></i></div>
+                            <b class="bn" dir="ltr">JavaScript</b>
+                            <div class="bp"><span class="bp-value" data-value="85">85</span><small>%</small></div>
+                            <div class="lv" aria-hidden="true"><i></i></div>
+                            <span class="rk" data-ar="متقدم" data-en="Advanced">متقدم</span>
+                            </div>
+                        </div></div>
+                        <span class="lan-source lan-title-source" aria-hidden="true" data-ar="JavaScript (ES6+)" data-en="JavaScript (ES6+)">JavaScript (ES6+)</span>
+                        <span class="lan-source lan-desc-source" aria-hidden="true" data-ar="برمجة غير متزامنة Asynchronous، معالجة الـ DOM، ربط الـ APIs، وإدارة حالة التطبيقات." data-en="Asynchronous architecture, native DOM pipelines, RESTful integration, event loops, and modular JavaScript.">برمجة غير متزامنة Asynchronous، معالجة الـ DOM، ربط الـ APIs، وإدارة حالة التطبيقات.</span>
+                    </div>
+                    <div class="lan" data-i="3" data-value="80" style="--c:#4FB3FF;--dl:-2.7s;--fill:.80" role="button" aria-pressed="false" aria-label="Python، 80%، متقدم">
+                        <div class="sw"><i class="rp" aria-hidden="true"></i><div class="bdg">
+                            <span class="card-sweep" aria-hidden="true"></span><div class="card-inner">
+                            <div class="hd" aria-hidden="true"><i></i></div>
+                            <b class="bn" dir="ltr">Python</b>
+                            <div class="bp"><span class="bp-value" data-value="80">80</span><small>%</small></div>
+                            <div class="lv" aria-hidden="true"><i></i></div>
+                            <span class="rk" data-ar="متقدم" data-en="Advanced">متقدم</span>
+                            </div>
+                        </div></div>
+                        <span class="lan-source lan-title-source" aria-hidden="true" data-ar="هندسة Python" data-en="Python Engineering">هندسة Python</span>
+                        <span class="lan-source lan-desc-source" aria-hidden="true" data-ar="بناء خوارزميات الأتمتة والبيانات، ومعالجة المنطق البرمجي المعقد والأنظمة الذكية." data-en="Backend scripting, data structures, automation pipelines, and algorithm implementations.">بناء خوارزميات الأتمتة والبيانات، ومعالجة المنطق البرمجي المعقد والأنظمة الذكية.</span>
+                    </div>
+                    <div class="lan" data-i="4" data-value="75" style="--c:#9A9FFF;--dl:-3.6s;--fill:.75" role="button" aria-pressed="false" aria-label="PHP، 75%، متمكن">
+                        <div class="sw"><i class="rp" aria-hidden="true"></i><div class="bdg">
+                            <span class="card-sweep" aria-hidden="true"></span><div class="card-inner">
+                            <div class="hd" aria-hidden="true"><i></i></div>
+                            <b class="bn" dir="ltr">PHP</b>
+                            <div class="bp"><span class="bp-value" data-value="75">75</span><small>%</small></div>
+                            <div class="lv" aria-hidden="true"><i></i></div>
+                            <span class="rk" data-ar="متمكن" data-en="Proficient">متمكن</span>
+                            </div>
+                        </div></div>
+                        <span class="lan-source lan-title-source" aria-hidden="true" data-ar="PHP وأنظمة الخوادم" data-en="PHP & Server Systems">PHP وأنظمة الخوادم</span>
+                        <span class="lan-source lan-desc-source" aria-hidden="true" data-ar="تطوير المنطق الخلفي للخوادم، إدارة قواعد البيانات العلائقية، وحماية مسارات الـ APIs." data-en="Server-side execution, relational database querying, authentication sessions, and secure RESTful architectures.">تطوير المنطق الخلفي للخوادم، إدارة قواعد البيانات العلائقية، وحماية مسارات الـ APIs.</span>
+                    </div>
+                </div>
+
+            </div>
+        <!-- /#SKILLS -->
+        </section>
+
+        <!-- #PROJECTS › المشاريع | Projects -->
+        <!-- Projects Grid Section -->
+        <section id="projects" class="section projects-section">
+            <div class="container">
+                <div class="section-header" data-reveal="fade-up">
+                    <div class="section-tag-wrap">
+                        <svg class="section-tag-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+                        <span class="section-subtitle" data-ar="سجل الأعمال والمشاريع" data-en="Engineered Projects">سجل الأعمال والمشاريع</span>
+                    </div>
+                    <h2 class="section-title" data-ar="المشاريع والتطبيقات البرمجية" data-en="Featured Applications & Deployments">المشاريع والتطبيقات البرمجية</h2>
+                    <div class="title-bar"></div>
+                </div>
+
+                <!-- #PROJECT-SHOWCASE / project cards remain the source of truth; showcase navigation is generated from them. -->
+                <div class="projects-grid" id="projectsGrid">
+                    <!-- #PROJECT-CARDS › بطاقات المشاريع | Project cards -->
+                <!-- Project 1: Featured Live Project -->
+                    <article class="project-card featured-project" data-category="public" data-reveal="fade-up">
+                        <div class="project-header-bar">
+                            <div class="status-pill status-live">
+                                <span class="status-dot-green pulse"></span>
+                                <span data-ar="منشور على السحابة • Live" data-en="Live Production • Vercel">منشور على السحابة • Live</span>
+                            </div>
+                            <div class="project-actions-top">
+                                <a href="https://mrmohamed-arabic.vercel.app/" target="_blank" rel="noopener noreferrer" class="link-icon-btn" title="Open Live Demo">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="project-body">
+                            <div class="tech-badge-list">
+                                <span class="mini-badge">HTML5</span>
+                                <span class="mini-badge">CSS3</span>
+                                <span class="mini-badge">JavaScript ES6</span>
+                                <span class="mini-badge accent-badge">Vercel Deploy</span>
+                            </div>
+                            <h3 class="project-title" data-ar="منظومة إدارة الطلاب والجداول التعليمية" data-en="Student & Curriculum Management Platform">
+                                منظومة إدارة الطلاب والجداول التعليمية
+                            </h3>
+                            <p class="project-desc" data-ar="تطبيق ويب متكامل مصمم لإدارة سجلات الطلاب، متابعة الحضور، وتنسيق الحصص الدراسية بكفاءة عالية، تم تطويره كإهداء للأستاذ محمد عبد الشكور." data-en="A comprehensive web platform engineered for student record management, attendance tracking, and session scheduling, developed for Professor Mohamed Abdel Shakour.">
+                                تطبيق ويب متكامل مصمم لإدارة سجلات الطلاب، متابعة الحضور، وتنسيق الحصص الدراسية بكفاءة عالية، تم تطويره كإهداء للأستاذ محمد عبد الشكور.
+                            </p>
+                            <div class="project-footer">
+                                <a href="https://mrmohamed-arabic.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-primary-link">
+                                    <span data-ar="معاينة التطبيق المباشر" data-en="Launch Production App">معاينة التطبيق المباشر</span>
+                                    <svg class="arrow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 2: Machine Learning Analytics (Private) -->
+                    <article class="project-card" data-category="private" data-reveal="fade-up">
+                        <div class="project-header-bar">
+                            <div class="status-pill status-private">
+                                <svg class="pill-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                                <span data-ar="كود خاص ومحمي" data-en="Private / Protected">كود خاص ومحمي</span>
+                            </div>
+                        </div>
+                        <div class="project-body">
+                            <div class="tech-badge-list">
+                                <span class="mini-badge">Python</span>
+                                <span class="mini-badge">ML Pipeline</span>
+                                <span class="mini-badge">JavaScript</span>
+                            </div>
+                            <h3 class="project-title" data-ar="محرك معالجة البيانات والنماذج التنبؤية" data-en="Predictive Modeling & Data Engine">
+                                محرك معالجة البيانات والنماذج التنبؤية
+                            </h3>
+                            <p class="project-desc" data-ar="خوارزميات برمجية متقدمة مبنية بلغة بايثون لمعالجة البيانات الضخمة وأتمتة استخراج التقارير التحليلية بدقة عالية." data-en="Advanced Python data processing algorithms for high-throughput pipeline execution and predictive analytical reporting.">
+                                خوارزميات برمجية متقدمة مبنية بلغة بايثون لمعالجة البيانات الضخمة وأتمتة استخراج التقارير التحليلية بدقة عالية.
+                            </p>
+                            <div class="project-footer">
+                                <span class="enterprise-label" data-ar="نظام داخلي للمؤسسة" data-en="Enterprise Internal System">نظام داخلي للمؤسسة</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 3: Business Suite (Private) -->
+                    <article class="project-card" data-category="private" data-reveal="fade-up">
+                        <div class="project-header-bar">
+                            <div class="status-pill status-private">
+                                <svg class="pill-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                                <span data-ar="كود خاص ومحمي" data-en="Private / Protected">كود خاص ومحمي</span>
+                            </div>
+                        </div>
+                        <div class="project-body">
+                            <div class="tech-badge-list">
+                                <span class="mini-badge">PHP</span>
+                                <span class="mini-badge">MySQL</span>
+                                <span class="mini-badge">JavaScript</span>
+                            </div>
+                            <h3 class="project-title" data-ar="منصة إدارة المشاريع والموارد المؤسسية" data-en="Enterprise Resource Planning Platform">
+                                منصة إدارة المشاريع والموارد المؤسسية
+                            </h3>
+                            <p class="project-desc" data-ar="نظام متكامل لتنظيم تدفق العمليات الإدارية، جدولة المهام، وتوزيع الصلاحيات بين فرق العمل في بيئة آمنة." data-en="Centralized business management software for workflow scheduling, task delegation, and role-based access control.">
+                                نظام متكامل لتنظيم تدفق العمليات الإدارية، جدولة المهام، وتوزيع الصلاحيات بين فرق العمل في بيئة آمنة.
+                            </p>
+                            <div class="project-footer">
+                                <span class="enterprise-label" data-ar="نظام داخلي للمؤسسة" data-en="Enterprise Internal System">نظام داخلي للمؤسسة</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 4: Software Asset Manager (Private) -->
+                    <article class="project-card" data-category="private" data-reveal="fade-up">
+                        <div class="project-header-bar">
+                            <div class="status-pill status-private">
+                                <svg class="pill-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                                <span data-ar="كود خاص ومحمي" data-en="Private / Protected">كود خاص ومحمي</span>
+                            </div>
+                        </div>
+                        <div class="project-body">
+                            <div class="tech-badge-list">
+                                <span class="mini-badge">Python</span>
+                                <span class="mini-badge">PHP</span>
+                                <span class="mini-badge">REST API</span>
+                            </div>
+                            <h3 class="project-title" data-ar="لوحة التحكم في تراخيص وتوزيع البرمجيات" data-en="Software Asset & License Controller">
+                                لوحة التحكم في تراخيص وتوزيع البرمجيات
+                            </h3>
+                            <p class="project-desc" data-ar="منظومة لمراقبة حالة السيرفرات، إدارة تراخيص النسخ البرمجية، وتتبع سجلات الدخول والأحداث الأمنية." data-en="Administrative portal monitoring server instance states, software licensing, and automated security audit logs.">
+                                منظومة لمراقبة حالة السيرفرات، إدارة تراخيص النسخ البرمجية، وتتبع سجلات الدخول والأحداث الأمنية.
+                            </p>
+                            <div class="project-footer">
+                                <span class="enterprise-label" data-ar="نظام داخلي للمؤسسة" data-en="Enterprise Internal System">نظام داخلي للمؤسسة</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 5: Sales Analytics (Private) -->
+                    <article class="project-card" data-category="private" data-reveal="fade-up">
+                        <div class="project-header-bar">
+                            <div class="status-pill status-private">
+                                <svg class="pill-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                                <span data-ar="كود خاص ومحمي" data-en="Private / Protected">كود خاص ومحمي</span>
+                            </div>
+                        </div>
+                        <div class="project-body">
+                            <div class="tech-badge-list">
+                                <span class="mini-badge">JavaScript</span>
+                                <span class="mini-badge">Data Visualizer</span>
+                                <span class="mini-badge">PHP</span>
+                            </div>
+                            <h3 class="project-title" data-ar="نظام قياس مؤشرات الأداء والمبيعات" data-en="Sales Metrics & Revenue Analytics">
+                                نظام قياس مؤشرات الأداء والمبيعات
+                            </h3>
+                            <p class="project-desc" data-ar="واجهة إحصائية ديناميكية ترصد مؤشرات الإيرادات ونسب التحويل مع رسوم بيانية فورية." data-en="Dynamic analytics dashboard aggregating conversion rates, customer retention metrics, and fiscal pipeline performance.">
+                                واجهة إحصائية ديناميكية ترصد مؤشرات الإيرادات ونسب التحويل مع رسوم بيانية فورية.
+                            </p>
+                            <div class="project-footer">
+                                <span class="enterprise-label" data-ar="نظام داخلي للمؤسسة" data-en="Enterprise Internal System">نظام داخلي للمؤسسة</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 6: Assistive Tech Engine (Upcoming) -->
+                    <article class="project-card" data-category="upcoming" data-reveal="fade-up">
+                        <div class="project-header-bar">
+                            <div class="status-pill status-upcoming">
+                                <svg class="pill-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 14 14"></polyline></svg>
+                                <span data-ar="قيد التطوير النشط" data-en="In Active Development">قيد التطوير النشط</span>
+                            </div>
+                        </div>
+                        <div class="project-body">
+                            <div class="tech-badge-list">
+                                <span class="mini-badge">Computer Vision</span>
+                                <span class="mini-badge">Python</span>
+                                <span class="mini-badge">WebRTC</span>
+                            </div>
+                            <h3 class="project-title" data-ar="نظام تحويل لغة الإشارة إلى صوت ونص فوري" data-en="Real-Time Sign Language Translation Engine">
+                                نظام تحويل لغة الإشارة إلى صوت ونص فوري
+                            </h3>
+                            <p class="project-desc" data-ar="تطبيق تقني مساعد يعتمد على الرؤية الحاسوبية لتحليل حركات اليد وتحويلها إلى مخرجات نصية وصوتية لحظية." data-en="Assistive computer-vision application decoding sign language gestures into real-time audio and textual output.">
+                                تطبيق تقني مساعد يعتمد على الرؤية الحاسوبية لتحليل حركات اليد وتحويلها إلى مخرجات نصية وصوتية لحظية.
+                            </p>
+                            <div class="project-footer">
+                                <span class="upcoming-label" data-ar="مرحلة الاختبارات التجريبية" data-en="Beta Testing Phase">مرحلة الاختبارات التجريبية</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 7: Big Data Processing (Upcoming) -->
+                    <article class="project-card" data-category="upcoming" data-reveal="fade-up">
+                        <div class="project-header-bar">
+                            <div class="status-pill status-upcoming">
+                                <svg class="pill-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 14 14"></polyline></svg>
+                                <span data-ar="قيد التطوير النشط" data-en="In Active Development">قيد التطوير النشط</span>
+                            </div>
+                        </div>
+                        <div class="project-body">
+                            <div class="tech-badge-list">
+                                <span class="mini-badge">Python</span>
+                                <span class="mini-badge">Data Aggregation</span>
+                                <span class="mini-badge">ETL Pipeline</span>
+                            </div>
+                            <h3 class="project-title" data-ar="منصة معالجة وتحليل المجموعات البيانية الكبيرة" data-en="Big Data Ingestion & Analytics Pipeline">
+                                منصة معالجة وتحليل المجموعات البيانية الكبيرة
+                            </h3>
+                            <p class="project-desc" data-ar="بنية برمجية لمعالجة واستخلاص البيانات الكبيرة وتوليد التقارير الإحصائية المتقدمة بسرعات فائقة." data-en="High-throughput ETL architecture for parsing unstructured datasets and rendering granular statistical reports.">
+                                بنية برمجية لمعالجة واستخلاص البيانات الكبيرة وتوليد التقارير الإحصائية المتقدمة بسرعات فائقة.
+                            </p>
+                            <div class="project-footer">
+                                <span class="upcoming-label" data-ar="مرحلة الاختبارات التجريبية" data-en="Beta Testing Phase">مرحلة الاختبارات التجريبية</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        <!-- /#PROJECTS -->
+        </section>
+
+        <!-- #CONTACT › التواصل | Contact -->
+        <!-- #CONTACT-BENTO / Redesigned contact section; form hooks and localized copy preserved. -->
+        <section id="contact" class="section contact-section">
+            <div class="container">
+                <div class="contact-grid contact-bento">
+                    <div class="section-header bento-headline" data-reveal="fade-up">
+                        <div class="section-tag-wrap">
+                            <svg class="section-tag-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                            <span class="section-subtitle" data-ar="قنوات الاتصال المباشرة" data-en="Direct Communication Channels">قنوات الاتصال المباشرة</span>
+                        </div>
+                        <h2 class="section-title" data-ar="بدء التعاون ومناقشة المشاريع" data-en="Initiate Engineering Collaboration">بدء التعاون ومناقشة المشاريع</h2>
+                        <div class="title-bar"></div>
+                        <div class="contact-intro">
+                            <h3 data-ar="جاهز للعمل على مشاريع برمجية متقدمة" data-en="Ready for Software Engineering Contracts">جاهز للعمل على مشاريع برمجية متقدمة</h3>
+                            <div class="contact-intro-copy">
+                                <span class="bento-available-dot" aria-hidden="true"></span>
+                                <p data-ar="يسعدني تلقي استفساراتكم ومناقشة متطلبات الأنظمة والتطبيقات البرمجية وتطوير الحلول المناسبة لاحتياجاتكم." data-en="Available for technical consultations, software system development, and contract engineering discussions.">يسعدني تلقي استفساراتكم ومناقشة متطلبات الأنظمة والتطبيقات البرمجية وتطوير الحلول المناسبة لاحتياجاتكم.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-col" data-reveal="fade-right">
+                        <div class="vector-contact-card bento-phone-primary" data-reveal="fade-up">
+                            <div class="card-icon-box">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+                            </div>
+                            <div class="card-meta">
+                                <span class="meta-label" data-ar="الهاتف الأساسي / واتساب" data-en="Primary Phone / WhatsApp">الهاتف الأساسي / واتساب</span>
+                                <a href="https://wa.me/201090423513" target="_blank" rel="noopener noreferrer" class="meta-link" dir="ltr">+20 109 042 3513</a>
+                            </div>
+                            <div class="card-btn-actions">
+                                <a href="https://wa.me/201090423513" target="_blank" rel="noopener noreferrer" class="vector-btn-action" title="Open WhatsApp" aria-label="WhatsApp">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                                </a>
+                                <button type="button" class="vector-btn-action copy-btn" data-copy="+201090423513" title="Copy Number" aria-label="Copy">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="vector-contact-card bento-phone-secondary" data-reveal="fade-up">
+                            <div class="card-icon-box">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                            </div>
+                            <div class="card-meta">
+                                <span class="meta-label" data-ar="الهاتف الثانوي / واتساب" data-en="Secondary Phone / WhatsApp">الهاتف الثانوي / واتساب</span>
+                                <a href="https://wa.me/201553445836" target="_blank" rel="noopener noreferrer" class="meta-link" dir="ltr">+20 155 344 5836</a>
+                            </div>
+                            <div class="card-btn-actions">
+                                <a href="https://wa.me/201553445836" target="_blank" rel="noopener noreferrer" class="vector-btn-action" title="Open WhatsApp" aria-label="WhatsApp">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                                </a>
+                                <button type="button" class="vector-btn-action copy-btn" data-copy="+201553445836" title="Copy Number" aria-label="Copy">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="vector-contact-card bento-email" data-reveal="fade-up">
+                            <div class="card-icon-box">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                            </div>
+                            <div class="card-meta">
+                                <span class="meta-label" data-ar="البريد الإلكتروني المباشر" data-en="Direct Email Address">البريد الإلكتروني المباشر</span>
+                                <a href="mailto:mazen.ahmed87544@gmail.com" class="meta-link email-val" dir="ltr">mazen.ahmed87544@gmail.com</a>
+                            </div>
+                            <div class="card-btn-actions">
+                                <button type="button" class="vector-btn-action copy-btn" data-copy="mazen.ahmed87544@gmail.com" title="Copy Email" aria-label="Copy">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-form-col" data-reveal="fade-left">
+                        <div class="contact-links-panel" data-reveal="fade-up">
+                            <div class="contact-action-links" role="group" aria-label="Contact actions">
+                                <a class="contact-cta contact-call" href="tel:+201090423513" dir="ltr">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.2 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.34 1.78.65 2.62a2 2 0 0 1-.45 2.11L8.04 9.72a16 16 0 0 0 6.24 6.24l1.27-1.27a2 2 0 0 1 2.11-.45c.84.31 1.72.53 2.62.65A2 2 0 0 1 22 16.92z"/></svg>
+                                    <span data-ar="اتصل 01090423513" data-en="Call 01090423513">اتصل 01090423513</span>
+                                </a>
+                                <a class="contact-cta contact-call" href="tel:+201553445836" dir="ltr">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.2 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.34 1.78.65 2.62a2 2 0 0 1-.45 2.11L8.04 9.72a16 16 0 0 0 6.24 6.24l1.27-1.27a2 2 0 0 1 2.11-.45c.84.31 1.72.53 2.62.65A2 2 0 0 1 22 16.92z"/></svg>
+                                    <span data-ar="اتصل 01553445836" data-en="Call 01553445836">اتصل 01553445836</span>
+                                </a>
+                                <!-- TODO: when the URL is ready, set href to it, add target="_blank" rel="noopener noreferrer", and remove data-popup to navigate normally. -->
+                                <a class="contact-cta contact-visit" href="#" data-popup="website">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7"/><path d="M10 14 21 3"/><path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/></svg>
+                                    <span data-ar="زيارة الموقع" data-en="Visit Website">زيارة الموقع</span>
+                                </a>
+                            </div>
+                            <div class="contact-socials" role="group" aria-label="Social media links">
+                                <!-- TODO: when the real link is ready, set href to the real URL, add target="_blank" rel="noopener noreferrer", and remove the data-popup attribute -->
+                                <a href="#" role="button" data-popup="social" data-social="github" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.23-1.62-1.23-1.62-1-.69.08-.68.08-.68 1.1.08 1.68 1.12 1.68 1.12.98 1.68 2.56 1.2 3.18.92.1-.72.38-1.21.69-1.49-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.16-3-.12-.29-.5-1.42.11-2.96 0 0 .95-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.67.11 2.96.72.78 1.16 1.78 1.16 3 0 4.3-2.62 5.24-5.12 5.52.4.35.75 1.03.75 2.08V22c0 .29.2.64.77.53A11.1 11.1 0 0 0 12 .9z"/></svg></a>
+                                <!-- TODO: when the real link is ready, set href to the real URL, add target="_blank" rel="noopener noreferrer", and remove the data-popup attribute -->
+                                <a href="#" role="button" data-popup="social" data-social="linkedin" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.74H4.96V9.2h2.97v9.54ZM6.45 7.9a1.72 1.72 0 1 1 0-3.44 1.72 1.72 0 0 1 0 3.44Zm12.29 10.84h-2.96v-4.64c0-1.1-.02-2.51-1.53-2.51-1.54 0-1.78 1.2-1.78 2.43v4.72H9.5V9.2h2.84v1.3h.04c.4-.75 1.36-1.53 2.8-1.53 3 0 3.56 1.97 3.56 4.54v5.23Z"/></svg></a>
+                                <!-- TODO: when the real link is ready, set href to the real URL, add target="_blank" rel="noopener noreferrer", and remove the data-popup attribute -->
+                                <a href="#" role="button" data-popup="social" data-social="facebook" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.6 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.26-1.5 1.56-1.5h1.67V3.62A22 22 0 0 0 14.4 3c-2.43 0-4.1 1.48-4.1 4.2v2.7H7.55V13h2.76v8h3.29Z"/></svg></a>
+                                <!-- TODO: when the real link is ready, set href to the real URL, add target="_blank" rel="noopener noreferrer", and remove the data-popup attribute -->
+                                <a href="#" role="button" data-popup="social" data-social="instagram" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.7" r="1.2" fill="currentColor"/></svg></a>
+                                <!-- TODO: when the real link is ready, set href to the real URL, add target="_blank" rel="noopener noreferrer", and remove the data-popup attribute -->
+                                <a href="#" role="button" data-popup="social" data-social="x" aria-label="X (Twitter)" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.9 2H22l-6.78 7.75L23.2 22h-6.25l-4.9-7.58L5.42 22H2.29l7.25-8.29L1.2 2h6.4l4.43 6.97L18.9 2Zm-1.1 18h1.73L6.67 3.89H4.81L17.8 20Z"/></svg></a>
+                                <!-- TODO: when the real link is ready, set href to the real URL, add target="_blank" rel="noopener noreferrer", and remove the data-popup attribute -->
+                                <a href="#" role="button" data-popup="social" data-social="threads" aria-label="Threads" title="Threads"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 21c-5.2 0-8.3-3.5-8.3-9S6.8 3 12.1 3c4.7 0 7.5 2.6 7.9 6.7M8.6 9.2c.5-1.4 1.7-2.2 3.5-2.2 2.7 0 4.4 1.8 4.4 4.8 0 3.7-1.8 6.2-4.8 6.2-2.3 0-3.7-1.3-3.7-3.2 0-1.8 1.3-3 3.4-3 2.8 0 5.1 1.3 7 3.4"/></svg></a>
+                            </div>
+                        </div>
+                        <form id="contactForm" class="engineered-form bento-form" novalidate data-reveal="fade-up">
+                            <div class="form-header-title">
+                                <svg class="form-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                                <h3 data-ar="نموذج المراسلة والتعاقد" data-en="Engineering Inquiry Dispatcher">نموذج المراسلة والتعاقد</h3>
+                            </div>
+
+                            <div class="form-field-group bento-name">
+                                <input type="text" id="senderName" name="name" class="form-input" placeholder=" " required autocomplete="name">
+                                <label for="senderName" class="form-field-label" data-ar="الاسم الكامل أو اسم المؤسسة *" data-en="Full Name or Organization *">الاسم الكامل أو اسم المؤسسة *</label>
+                            </div>
+
+                            <div class="form-field-group bento-email-field">
+                                <input type="email" id="senderEmail" name="email" class="form-input" placeholder=" " required autocomplete="email">
+                                <label for="senderEmail" class="form-field-label" data-ar="البريد الإلكتروني المهني *" data-en="Professional Email Address *">البريد الإلكتروني المهني *</label>
+                            </div>
+
+                            <div class="form-field-group bento-scope">
+                                <textarea id="senderMessage" name="message" class="form-textarea" rows="1" placeholder=" " required></textarea>
+                                <label for="senderMessage" class="form-field-label" data-ar="نطاق المشروع والمواصفات الفنية المطلوبة *" data-en="Project Scope & Technical Requirements *">نطاق المشروع والمواصفات الفنية المطلوبة *</label>
+                            </div>
+
+                            <div class="form-actions-grid">
+                                <button type="submit" class="btn btn-primary btn-block" id="submitBtn">
+                                    <span data-ar="إرسال عبر بروتوكول البريد" data-en="Dispatch via Email Client">إرسال عبر بروتوكول البريد</span>
+                                    <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                                </button>
+                            </div>
+
+                            <div class="form-feedback" id="formFeedback" role="alert" aria-live="polite"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        <!-- /#CONTACT -->
+        </section>
+    </main>
+
+    <!-- #FOOTER › التذييل | Footer -->
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <span class="brand-bracket">&lt;</span>
+                <span class="brand-name">Mazen</span>
+                <span class="brand-slash">/</span>
+                <span class="brand-bracket">&gt;</span>
+                <span class="footer-eng-label">Software Engineering</span>
+            </div>
+            <p class="footer-rights">
+                <span data-ar="&copy; 2026 " data-en="&copy; 2026 ">&copy; 2026 </span><strong class="footer-full-name" data-ar="مازن أحمد بكر بدر" data-en="Mazen Ahmed Bakr Badr">مازن أحمد بكر بدر</strong><span data-ar=". كافة الحقوق محفوظة." data-en=". All rights reserved.">. كافة الحقوق محفوظة.</span>
+            </p>
+            <div class="footer-links">
+                <a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+                <a href="#skills" data-ar="الخبرات" data-en="Stack">الخبرات</a>
+                <a href="#projects" data-ar="المشاريع" data-en="Projects">المشاريع</a>
+                <a href="#contact" data-ar="الاتصال" data-en="Contact">الاتصال</a>
+            </div>
+        </div>
+        <p class="devzix-credit"><span data-ar="عضو في فريق " data-en="Member of the ">عضو في فريق </span><a href="https://devzix.com" target="_blank" rel="noopener noreferrer">devzix.com</a><span data-ar="" data-en=" team"></span></p>
+        <!-- /#FOOTER -->
+    </footer>
+
+    <!-- #BACKTOTOP › زر الرجوع للأعلى | Back to top -->
+    <!-- Back to Top Button -->
+    <a href="#home" id="backToTop" class="back-to-top" aria-label="الرجوع للأعلى" title="Scroll to top" tabindex="0">
+        <span class="motion-top-arrow-roll" aria-hidden="true">
+            <svg class="motion-top-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+            <svg class="motion-top-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+        </span>
+    </a>
+
+
+    <!-- #PERF-FIX / Fixed localized hint does not change the sticky-stage/card geometry. -->
+    <div class="tech-cards-hint-slot"><span id="techCardsHint" class="tech-cards-hint" aria-hidden="true" data-ar="مرّر المؤشر أو المس بطاقة لعرض التفاصيل" data-en="Hover or tap any card to view details" aria-live="polite" aria-atomic="true"></span><span id="techSwipeHint" class="tech-cards-hint tech-swipe-hint" aria-hidden="true" data-ar="اسحب يمينًا أو يسارًا لتدوير البطاقات" data-en="Swipe left or right to rotate the cards" aria-live="polite" aria-atomic="true"></span></div>
+
+    <!-- #SKILL-POPUP-BORDER / opaque panel with a masked animated edge -->
+    <div class="skill-pop" id="skillPop" role="dialog" aria-labelledby="spTitle" aria-describedby="spDesc" aria-hidden="true" hidden tabindex="-1">
+        <div class="sp-inner">
+            <div class="sp-content">
+                <button class="sp-close" id="spClose" type="button" aria-label="إغلاق">×</button>
+                <div class="sp-head">
+                    <div class="sp-ring">
+                        <svg viewBox="0 0 64 64" aria-hidden="true"><circle class="t" cx="32" cy="32" r="27"/><circle class="f" cx="32" cy="32" r="27" pathLength="100"/></svg>
+                        <b id="spNum">95%</b>
+                    </div>
+                    <div class="sp-heading-copy"><h3 id="spTitle">هندسة HTML5</h3><span class="sp-lv" id="spLv">خبير</span></div>
+                </div>
+                <p id="spDesc">بناء هياكل صفحات دلالية Semantic، متوافقة مع محركات البحث SEO ومعايير الوصول W3C.</p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Reusable status popup for placeholder social and website links. -->
+    <div class="status-modal" id="statusModal" hidden aria-hidden="true">
+        <div class="status-modal-backdrop" data-modal-overlay aria-hidden="true"></div>
+        <section class="status-modal-card" role="dialog" aria-modal="true" aria-labelledby="statusModalTitle" aria-describedby="statusModalMessage" tabindex="-1">
+            <button class="status-modal-close" type="button" data-modal-close aria-label="إغلاق النافذة">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+            </button>
+            <div class="status-modal-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="19"/><path d="M24 14v11l7 4"/><path d="M17 4h14"/></svg>
+            </div>
+            <h2 class="status-modal-title" id="statusModalTitle">قريباً</h2>
+            <p class="status-modal-message" id="statusModalMessage" aria-live="polite"></p>
+            <button class="status-modal-ok" type="button" data-modal-close><span data-ar="حسناً" data-en="OK">حسناً</span></button>
+        </section>
+    </div>
+
+    <!-- #PERF / shared clock and opt-in diagnostic overlay must precede animation modules. -->
+    <script src="perf-core.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Flip.min.js" defer></script>
+    <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js" defer></script>
+    <script src="skills-cards.js" defer></script>
+    <script src="skills-line.js" defer></script>
+    <!-- #PROJECTS-SHOWCASE / enhance the existing real project cards -->
+    <script src="projects-showcase.js" defer></script>
+    <script src="script.js" defer></script>
+    <!-- #SITE-BG -->
+    <script src="site-bg.js" defer></script>
+    <script src="animations.js" defer></script>
+    <script src="intro.js" defer></script>
+    <script src="header.js" defer></script>
+    <!-- #SITE-REDESIGN: intentionally waits until the intro is gone -->
+    <script src="redesign-motion.js" defer></script>
+    <script src="bio-entrance.js" defer></script>
+    <script src="contact-motion.js" defer></script>
+    <script src="status-modal.js" defer></script>
+</body>
+</html>

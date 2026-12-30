@@ -1,0 +1,378 @@
+/* #SKILLS-BADGES — Pure-CSS lanyard badges; all content is visible without JavaScript. */
+.skills-section {
+  --card: var(--surface-card);
+  --bg: var(--bg-base);
+  --bg2: var(--bg-secondary);
+  --track: color-mix(in srgb, var(--text-mid) 19%, transparent);
+  --muted: var(--text-mid);
+  overflow: visible;
+}
+.skills-section > .container { overflow: visible; }
+.skills-section .d6 {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 170px));
+  justify-content: center;
+  align-items: start;
+  column-gap: clamp(48px, 4.2vw, 60px);
+  row-gap: 22px;
+  width: 100%;
+  min-height: 320px;
+  margin: 0 auto;
+  padding: 24px 0 6px;
+  overflow: visible;
+}
+.skills-section .lan {
+  position: relative;
+  display: block;
+  width: clamp(150px, 12vw, 170px);
+  min-width: 0;
+  cursor: pointer;
+  outline: none !important;
+}
+.skills-section .lan:focus,
+.skills-section .lan:focus-visible,
+.skills-section .lan:focus-within,
+.skills-section .lan:active { outline: none !important; }
+/* #TECH-ASSEMBLY / The pendulum loop owns .sw transforms instead of CSS keyframes. */
+.skills-section .sw { transform-origin: 50% 0; will-change: transform; }
+.skills-section .rp {
+  display: block;
+  width: 3px;
+  height: 80px;
+  margin: 0 auto;
+  border-radius: 3px;
+  background: linear-gradient(var(--c), #8A93A6);
+}
+.skills-section .bdg {
+  position: relative;
+  isolation: isolate;
+  min-height: 226px;
+  padding: 0 0 16px;
+  overflow: hidden;
+  border: 2px solid var(--c);
+  border-radius: 18px;
+  background: linear-gradient(160deg, var(--card), var(--bg2));
+  color: var(--text-high);
+  text-align: center;
+  box-shadow: 0 14px 28px rgba(0,0,0,.28);
+}
+.skills-section .bdg::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at 50% 34%, var(--c), transparent 68%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .22s ease;
+}
+.skills-section .lan.act .bdg::after { opacity: .11; }
+.skills-section .bdg > * { position: relative; z-index: 1; }
+.skills-section .hd {
+  height: 46px;
+  display: grid;
+  place-items: center;
+  background: var(--c);
+}
+.skills-section .hd i {
+  display: block;
+  width: 46px;
+  height: 11px;
+  border-radius: 6px;
+  background: var(--bg);
+}
+.skills-section .bn {
+  display: block;
+  margin-top: 13px;
+  padding: 0 7px;
+  color: var(--text-high);
+  font: 750 16px/1.3 var(--font-en);
+  direction: ltr;
+  text-align: center;
+  white-space: nowrap;
+}
+.skills-section .bp {
+  display: block;
+  margin-top: 2px;
+  color: var(--ink-c, var(--c));
+  font: 800 clamp(46px, 4.2vw, 58px)/1.05 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.07em;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.skills-section .bp small { font-size: 21px; letter-spacing: 0; }
+.skills-section .lv {
+  height: 8px;
+  margin: 9px 16px 10px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: var(--track);
+}
+.skills-section .lv i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--c);
+  transform: scaleX(var(--fill, .75));
+  transform-origin: left center;
+}
+html[dir="rtl"] .skills-section .lv i { transform-origin: right center; }
+.skills-section .rk {
+  display: block;
+  color: var(--muted);
+  font: 700 10px/1.4 var(--font-mono);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+html[dir="rtl"] .skills-section .rk { letter-spacing: 0; }
+.skills-section .lan-source { display: none; }
+[data-theme="light"] .skills-section {
+  --card: #fff;
+  --bg: #F5F6FA;
+  --bg2: #fff;
+  --track: #E2E8F0;
+  --muted: #475569;
+}
+[data-theme="light"] .skills-section .bdg {
+  background: #fff;
+  color: #0F172A;
+  box-shadow: 0 12px 28px rgba(15,23,42,.14);
+}
+[data-theme="light"] .skills-section .bn { color: #0F172A; }
+[data-theme="light"] .skills-section .lan:nth-child(1) { --ink-c: #A83112; }
+[data-theme="light"] .skills-section .lan:nth-child(2) { --ink-c: #145B96; }
+[data-theme="light"] .skills-section .lan:nth-child(3) { --ink-c: #8A6100; }
+[data-theme="light"] .skills-section .lan:nth-child(4) { --ink-c: #135D8A; }
+[data-theme="light"] .skills-section .lan:nth-child(5) { --ink-c: #5158A3; }
+@media (max-width: 1100px) {
+  .skills-section .d6 { grid-template-columns: repeat(3, minmax(0, 190px)); }
+  .skills-section .lan { width: clamp(150px, 18vw, 190px); }
+}
+@media (max-width: 600px) {
+  .skills-section .d6 {
+    grid-template-columns: repeat(2, minmax(0, min(44vw, 170px)));
+    column-gap: 12px;
+    row-gap: 18px;
+    width: calc(100% + 24px);
+    margin-inline: -12px;
+    padding-top: 20px;
+  }
+  .skills-section .lan { width: min(44vw, 170px); }
+  .skills-section .rp { height: 56px; }
+  .skills-section .bdg { min-height: 205px; }
+  .skills-section .bp { font-size: clamp(44px, 13vw, 54px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skills-section .sw { animation: none !important; }
+  .skills-section .bdg::after { transition: none !important; }
+}
+
+
+/* #SKILL-POPUP / badge text selection only; descriptions remain selectable. */
+.skills-section #skillsGrid, .skills-section .lan, .skills-section .lan *, .skills-section button {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* #SKILL-POPUP-BORDER / opaque pop-up surface with an isolated masked border ring. */
+.skill-pop[hidden] { display: none !important; }
+.skill-pop[hidden]::before, .skill-pop[hidden] .sp-inner::before { animation: none; }
+.skill-pop {
+  --pop-surface: #0B1020;
+  position: fixed;
+  z-index: 1200;
+  top: 0;
+  left: 0;
+  width: min(88vw, 380px);
+  max-width: calc(100vw - 24px);
+  max-height: calc(100svh - 104px);
+  overflow: visible;
+  isolation: isolate;
+  border-radius: 28px;
+  background: var(--pop-surface);
+  color: var(--text-high);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(var(--pop-x, 0px), var(--pop-y, 0px), 0) scale(.88) translateY(14px);
+  transform-origin: top left;
+  box-shadow: 0 0 0 1px rgba(92,168,255,.18), 0 0 40px rgba(47,107,255,.30), 0 30px 60px rgba(0,0,0,.45);
+  transition: transform 280ms cubic-bezier(.34,1.4,.64,1), opacity 280ms cubic-bezier(.22,1,.36,1);
+}
+.skill-pop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  box-sizing: border-box;
+  border-radius: inherit;
+  padding: 2.5px;
+  --pop-a: 0deg;
+  background: conic-gradient(from var(--pop-a, 0deg), transparent 0 30%, #1D4ED8 44%, #2F6BFF 56%, #7CC4FF 66%, #fff 70%, transparent 72% 82%, #2F6BFF 90%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: pop-spin 3.4s linear infinite;
+  pointer-events: none;
+}
+@keyframes pop-spin { to { --pop-a: 360deg; } }
+.skill-pop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(var(--pop-x, 0px), var(--pop-y, 0px), 0) scale(1) translateY(0);
+}
+.skill-pop.is-closing {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(var(--pop-x, 0px), var(--pop-y, 0px), 0) scale(.93) translateY(6px);
+  transition-duration: 180ms;
+}
+.skill-pop.is-paused::before, .skill-pop.is-paused .sp-inner::before { animation-play-state: paused; }
+.skill-pop .sp-inner {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  padding: 22px;
+  max-height: calc(100svh - 104px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  border-radius: 28px;
+  background: var(--pop-surface, #0B1020);
+}
+.sp-content { position: relative; z-index: 1; opacity: 1; transform: translateY(0); transition: opacity 120ms ease, transform 120ms ease; }
+.skill-pop.is-switching .sp-content { opacity: 0; transform: translateY(4px); }
+.sp-close {
+  position: absolute;
+  z-index: 3;
+  top: 7px;
+  inset-inline-end: 7px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--text-high) 16%, transparent);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface-card) 88%, transparent);
+  color: var(--text-high);
+  font: 400 26px/1 var(--font-en);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.sp-close:focus-visible { outline: 2px solid #2F6BFF; outline-offset: 2px; }
+.sp-head { display: flex; align-items: center; gap: 15px; min-width: 0; padding-inline-end: 42px; text-align: start; }
+.sp-ring { position: relative; flex: 0 0 64px; width: 64px; height: 64px; color: var(--skill-color, #2F6BFF); }
+.sp-ring svg { display: block; width: 64px; height: 64px; transform: rotate(-90deg); overflow: visible; }
+.sp-ring circle { fill: none; stroke-width: 4; }
+.sp-ring circle.t { stroke: color-mix(in srgb, var(--skill-color, #2F6BFF) 20%, transparent); }
+.sp-ring circle.f { stroke: var(--skill-color, #2F6BFF); stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke-dashoffset 700ms cubic-bezier(.22,1,.36,1); }
+.sp-ring b { position: absolute; inset: 0; display: grid; place-items: center; color: var(--text-high); font: 800 15px/1 var(--font-mono); direction: ltr; unicode-bidi: isolate; }
+.sp-heading-copy { min-width: 0; }
+.sp-heading-copy h3 { margin: 0; color: var(--text-high); font-size: 20px; font-weight: 800; line-height: 1.35; overflow-wrap: anywhere; }
+.sp-lv { display: inline-flex; align-items: center; min-height: 24px; margin-top: 7px; padding: 3px 9px; border: 1px solid color-mix(in srgb, var(--skill-color, #2F6BFF) 34%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--skill-color, #2F6BFF) 12%, transparent); color: var(--skill-color, #2F6BFF); font: 700 10px/1.3 var(--font-mono); }
+#spDesc { margin: 17px 0 0; color: var(--text-mid); font-size: 15px; line-height: 1.9; overflow-wrap: anywhere; user-select: text; -webkit-user-select: text; -webkit-touch-callout: default; }
+
+/* #SKILL-POPUP / centered touch modal with dim, non-blurred backdrop. */
+@media (hover: none), (max-width: 767px) {
+  .skill-pop.is-modal {
+    inset: 0;
+    display: grid;
+    place-items: center;
+    width: auto;
+    max-width: none;
+    max-height: none;
+    padding: 24px 12px;
+    overflow: visible;
+    border-radius: 0;
+    background: rgba(3,6,20,.62);
+    opacity: 0;
+    transform: none;
+    box-shadow: none;
+    transition: opacity 180ms cubic-bezier(.22,1,.36,1);
+  }
+  .skill-pop.is-modal::before { display: none; }
+  .skill-pop.is-modal.is-open { opacity: 1; }
+  .skill-pop.is-modal.is-closing { opacity: 0; transform: none; }
+  .skill-pop.is-modal .sp-inner {
+    width: min(88vw, 360px);
+    max-width: calc(100vw - 24px);
+    max-height: calc(100svh - 48px);
+    overflow-x: hidden;
+    overflow-y: auto;
+    border-radius: 28px;
+    background: var(--pop-surface, #0B1020);
+    box-shadow: 0 0 0 1px rgba(92,168,255,.18), 0 0 36px rgba(47,107,255,.24), 0 24px 50px rgba(0,0,0,.4);
+    transform: scale(.88) translateY(14px);
+    transition: transform 280ms cubic-bezier(.34,1.4,.64,1);
+    isolation: isolate;
+  }
+  .skill-pop.is-modal .sp-inner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    box-sizing: border-box;
+    border-radius: inherit;
+    padding: 2.5px;
+    --pop-a: 0deg;
+    background: conic-gradient(from var(--pop-a, 0deg), transparent 0 30%, #1D4ED8 44%, #2F6BFF 56%, #7CC4FF 66%, #fff 70%, transparent 72% 82%, #2F6BFF 90%, transparent 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    animation: pop-spin 3.4s linear infinite;
+    pointer-events: none;
+  }
+  .skill-pop.is-modal.is-open .sp-inner { transform: scale(1) translateY(0); }
+  .skill-pop.is-modal.is-closing .sp-inner { transform: scale(.93) translateY(6px); transition-duration: 180ms; }
+  .skill-pop.is-modal .sp-content { position: relative; z-index: 1; }
+  html.skill-pop-lock { overflow: hidden !important; scrollbar-gutter: stable; }
+  html.skill-pop-lock body { overflow: hidden !important; }
+}
+
+/* #SKILL-POPUP / light theme retains the blue travel border with a porcelain surface. */
+:root[data-theme="light"] .skill-pop { --pop-surface: #FFFFFF; background: #FFFFFF; color: #0F172A; box-shadow: 0 0 0 1px rgba(29,78,216,.18), 0 0 34px rgba(47,107,255,.20), 0 28px 56px rgba(15,23,42,.18); }
+:root[data-theme="light"] .skill-pop.is-modal { background: rgba(3,6,20,.62); }
+:root[data-theme="light"] .skill-pop.is-modal .sp-inner { background: #FFFFFF; }
+
+:root[data-theme="light"] .skill-pop .sp-heading-copy h3,
+:root[data-theme="light"] .skill-pop .sp-ring b { color: #0F172A; }
+:root[data-theme="light"] .skill-pop .sp-close { color: #0F172A; background: rgba(255,255,255,.9); border-color: rgba(15,23,42,.12); }
+:root[data-theme="light"] #spDesc { color: #475569; }
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-pop::before, .skill-pop.is-modal .sp-inner::before { animation: none !important; }
+  .skill-pop, .skill-pop.is-open, .skill-pop.is-closing,
+  .skill-pop .sp-inner, .skill-pop .sp-content, .sp-ring circle.f { transition: none !important; }
+  .skill-pop.is-open { opacity: 1; }
+  .skill-pop.is-modal.is-open .sp-inner { transform: none; }
+}
+
+/* #SKILL-POPUP-BORDER / static thin ring when angle interpolation cannot be registered. */
+html.skill-pop-static-ring .skill-pop::before,
+html.skill-pop-static-ring .skill-pop.is-modal .sp-inner::before {
+  animation: none !important;
+  background: conic-gradient(from 0deg, transparent 0 30%, #1D4ED8 44%, #2F6BFF 56%, #7CC4FF 66%, #fff 70%, transparent 72% 82%, #2F6BFF 90%, transparent 100%);
+}
+
+/* #SKILL-MATERIAL / Quiet glass-metal finish for the existing badge cards. */
+.skills-section .bdg { --accent: var(--c); box-sizing: border-box; border: 1px solid transparent; background: linear-gradient(160deg, color-mix(in srgb, var(--card) 88%, transparent), color-mix(in srgb, var(--bg2) 78%, transparent)) padding-box, linear-gradient(135deg, color-mix(in srgb, var(--accent) 74%, transparent), color-mix(in srgb, var(--accent) 16%, transparent) 58%, transparent 88%) border-box; box-shadow: 0 22px 44px -14px color-mix(in srgb, var(--accent) 55%, transparent), 0 2px 0 rgba(255,255,255,.06) inset, inset 0 12px 20px -20px rgba(255,255,255,.7); }
+.skills-section .card-inner { position: relative; z-index: 1; transform: rotate(var(--tilt, 0deg)); }
+.skills-section .bp-value { display: inline-block; }
+.skills-section .bdg > .card-sweep { position: absolute; z-index: 4; }
+.skills-section .hd i { box-shadow: inset 0 2px 4px rgba(0,0,0,.52), 0 1px 0 rgba(255,255,255,.22), 0 0 0 1px rgba(255,255,255,.07); }
+.skills-section .bp { font-variant-numeric: tabular-nums; }
+.skills-section .bp-value { color: var(--accent); background: linear-gradient(145deg, var(--accent), color-mix(in srgb, var(--accent) 44%, white)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 7px color-mix(in srgb, var(--accent) 28%, transparent)); }
+.skills-section .bp-value.is-count-done { animation: skill-number-pop 220ms ease-out both; }
+@keyframes skill-number-pop { 0% { transform: scale(1); } 45% { transform: scale(1.06); } 100% { transform: scale(1); } }
+.skills-section .lv i { position: relative; overflow: visible; }
+.skills-section .lv i::after { content: ""; position: absolute; inset-block: -2px; inset-inline-end: -2px; width: 5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 7px 2px color-mix(in srgb, var(--accent) 72%, transparent); pointer-events: none; }
+.skills-section .card-sweep { position: absolute; z-index: 4; top: -30%; bottom: -30%; left: -45%; width: 35%; opacity: 0; pointer-events: none; transform: translateX(-220%) skewX(-16deg); background: linear-gradient(110deg, transparent, rgba(255,255,255,.28), transparent); }
+html.js.tech-mobile .skills-section .lan.is-visible .card-sweep { animation: badge-light-sweep 900ms cubic-bezier(.2,.8,.2,1) 250ms both; }
+@media (min-width: 769px) { html.js .skills-section .lan.skills-line-landed .card-sweep { animation: badge-light-sweep 900ms cubic-bezier(.2,.8,.2,1) 250ms both; } }
+@keyframes badge-light-sweep { 0% { opacity: 0; transform: translateX(-220%) skewX(-16deg); } 16% { opacity: .8; } 78% { opacity: .55; } 100% { opacity: 0; transform: translateX(620%) skewX(-16deg); } }
+@media (prefers-reduced-motion: reduce) { .skills-section .bp-value.is-count-done { animation: none !important; } }

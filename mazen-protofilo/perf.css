@@ -1,0 +1,6 @@
+/* #PERF — Pause decorative CSS motion outside the viewport and keep diagnostics unobtrusive. */
+.perf-offscreen, .perf-offscreen * { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) { .perf-offscreen, .perf-offscreen * { animation-play-state: paused !important; } }
+/* #PERF / isolate the fixed background; only its decorative movement changes on LOW. */
+.site-bg { contain: strict; transform: translateZ(0); }
+.perf-low .site-bg .mesh { animation: none !important; transform: none !important; }
